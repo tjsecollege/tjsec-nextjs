@@ -230,7 +230,9 @@ function EventModal({ item, onClose }) {
   );
 }
 
-export default function EventSlider({ items }) {
+// perView: cards visible at once on wide screens (3 by default; 2 for narrower
+// panels such as the Sports and Fitness page).
+export default function EventSlider({ items, perView = 3 }) {
   const trackRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -310,7 +312,7 @@ export default function EventSlider({ items }) {
   }, [items, activeIndex]);
 
   return (
-    <div className="tjs-slider-wrap">
+    <div className={"tjs-slider-wrap" + (perView === 2 ? " is-2up" : "")}>
       <button
         type="button"
         className="tjs-slider-nav tjs-slider-nav-prev"

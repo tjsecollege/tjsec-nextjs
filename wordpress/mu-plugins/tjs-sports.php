@@ -82,7 +82,8 @@ function tjs_sports_fields() {
         tjs_tab('Achievements'),
         tjs_heading('Achievements', 'Sidebar: Achievements — student awards, medals and sports accomplishments, year-wise.'),
         tjs_editor('achievements_intro', 'Intro text (optional)'),
-        tjs_sports_year_docs('achievements', 'Year-wise documents', '+ Add Year'),
+        tjs_event_repeater('achievement_cards', 'Achievements – cards with photos', '+ Add Achievement (with photos)', [], ['instructions' => 'Shown as cards (2 per row, like the department Students Achievements); click a card for the full details and photos. Newest date first.']),
+        tjs_sports_year_docs('achievements', 'Year-wise documents (optional)', '+ Add Year'),
 
         tjs_tab('Reports'),
         tjs_heading('Reports', 'Sidebar: Reports — year-wise sports reports (one PDF per academic year; the newest year opens first).'),

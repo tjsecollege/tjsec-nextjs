@@ -1020,6 +1020,17 @@ p.tjs-dept-group-label {
     .tjs-slider-card { flex-basis: 100%; }
 }
 .tjs-slider-card-img { width: 100%; height: 170px; object-fit: cover; display: block; }
+/* EventSlider perView={2}: two wider cards per view (Sports and Fitness achievements). */
+.tjs-slider-wrap.is-2up .tjs-slider-card { flex-basis: calc((100% - 22px) / 2); }
+.tjs-slider-wrap.is-2up .tjs-slider-card-img,
+.tjs-slider-wrap.is-2up .tjs-slider-card-img-spacer { height: 240px; }
+.tjs-slider-wrap.is-2up .tjs-slider-nav { top: 124px; }
+@media (max-width: 575px) {
+    .tjs-slider-wrap.is-2up .tjs-slider-card { flex-basis: 100%; }
+    .tjs-slider-wrap.is-2up .tjs-slider-card-img, .tjs-slider-wrap.is-2up .tjs-slider-card-img-spacer { height: 200px; }
+    .tjs-slider-wrap.is-2up .tjs-slider-nav { top: 104px; }
+}
+.tjs-sports-achievement-cards { margin-top: 18px; }
 .tjs-slider-card-img-spacer { width: 100%; height: 170px; flex: 0 0 auto; }
 
 /* Circular-photo people carousel (Academic Toppers, etc.) — same nav-arrow

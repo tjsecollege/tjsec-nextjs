@@ -5,6 +5,35 @@ import { useState } from "react";
 import YearPdfTabs from "../../components/YearPdfTabs";
 import AlbumGallery, { ZoomableGrid } from "../../components/AlbumGallery";
 import PhotoStrip from "../../components/PhotoStrip";
+import EventSlider from "../../departments/EventSlider";
+
+// "2026-11-01" -> "01-11-2026"
+function formatDate(ymd) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || "");
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : ymd || "";
+}
+
+// Achievements → cards with photos, newest first (entries without a date last),
+// in the shape the department EventSlider cards use.
+function achievementSlides(cards) {
+  return cards
+    .map((c, i) => ({ c, i }))
+    .sort((a, b) => {
+      const da = a.c.startDate, db = b.c.startDate;
+      if (da === db) return a.i - b.i;
+      if (!da) return 1;
+      if (!db) return -1;
+      return db.localeCompare(da);
+    })
+    .map(({ c }) => ({
+      title: c.title,
+      date: c.endDate && c.endDate !== c.startDate ? `${formatDate(c.startDate)} to ${formatDate(c.endDate)}` : formatDate(c.startDate),
+      category: "Sports Achievement",
+      img: c.photos[0]?.url,
+      imgs: c.photos.map((p) => p.url),
+      desc: c.description,
+    }));
+}
 
 const CATEGORIES = [
   { id: "overview", label: "Overview" },
@@ -130,10 +159,15 @@ export default function SportsView({ sports, initialSection = "overview" }) {
               {activeCat === "achievements" && (
                 <>
                   {sports.achievementsIntro && <Html html={sports.achievementsIntro} />}
+                  {sports.achievementCards.length > 0 && (
+                    <div className="tjs-sports-achievement-cards">
+                      <EventSlider items={achievementSlides(sports.achievementCards)} perView={2} />
+                    </div>
+                  )}
                   {sports.achievements.length ? (
                     <YearPdfTabs docs={sports.achievements} title="Achievements" />
                   ) : (
-                    <Pending text="Documents will be added soon." />
+                    !sports.achievementCards.length && <Pending text="Achievements will be added soon." />
                   )}
                 </>
               )}
