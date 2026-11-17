@@ -93,6 +93,15 @@ function tjs_campus_life_icons() {
         'ri-parking-box-line' => 'Parking',
         'ri-bus-line' => 'Bus',
         'ri-lightbulb-flash-line' => 'Ideas / innovation',
+        'ri-drop-line' => 'Drinking water',
+        'ri-t-shirt-line' => 'Laundry / washing',
+        'ri-temp-hot-line' => 'Hot water / heater',
+        'ri-battery-charge-line' => 'Power backup',
+        'ri-first-aid-kit-line' => 'Medical / first aid',
+        'ri-webcam-line' => 'CCTV / camera',
+        'ri-user-star-line' => 'Warden / staff',
+        'ri-book-open-line' => 'Study / reading',
+        'ri-football-line' => 'Games / sports',
         'ri-star-line' => 'Highlight',
     ];
 }
