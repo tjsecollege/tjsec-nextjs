@@ -95,11 +95,35 @@ function tjs_academics_coe_fields() {
     return [
         tjs_heading('How to edit this page', 'The tabs below match the sidebar of the Controller of Examinations page. Use the <strong>+ Add</strong> buttons to add rows, drag the ☰ handle to re-order, and the <strong>–</strong> button to remove. Click <strong>Save Controller of Examinations</strong> when done. Sections left empty show “will be added soon” on the website.'),
 
+        tjs_tab('Updates'),
+        tjs_heading('Updates bar', 'The highlighted "Updates" bar at the top of the page, above the four cards (e.g. a new exam fees circular or timetable). Newest first — drag to re-order. One update is shown on its own; several scroll slowly across the bar. Remove all rows to hide the bar.'),
+        // Same wide layout as the Quick links tab: text on its own line, then the
+        // file and the link side by side (block layout, not a narrow table).
+        tjs_repeater('updates', 'Updates', '+ Add Update', [
+            tjs_text('title', 'Update text', ['required' => 1, 'placeholder' => 'e.g. Exam Fees Circular (Nov / Dec 2026) – I Semester (2026–2030 Batch)', 'wrapper' => ['width' => '80']]),
+            tjs_f('true_false', 'is_new', '"New" badge', ['ui' => 1, 'default_value' => 1, 'instructions' => 'Blinking red "NEW" label.', 'wrapper' => ['width' => '20']]),
+            tjs_file('file', 'File', array_merge(tjs_half(), ['mime_types' => 'pdf, doc, docx, xls, xlsx, jpg, jpeg, png', 'instructions' => 'Upload the circular / notice. Opens when the update is clicked.'])),
+            tjs_f('url', 'link', '…or link', array_merge(tjs_half(), ['placeholder' => 'https://…', 'instructions' => 'Used only when no file is uploaded.'])),
+        ]),
+
         tjs_tab('Quick links'),
-        tjs_heading('Quick links', 'The four cards at the top of the page. "Circulars" and "Guidelines" open their sections; Results and Exam Timetable need a link or file below (they stay greyed out until then).'),
+        tjs_heading('Quick links', 'The four cards at the top of the page. "Circulars" and "Guidelines" open their sections; "Exam Timetable" opens the popup from the Exam Timetable tab (or, while that is empty, the file / link below); Results needs a link (greyed out until then).'),
         tjs_f('url', 'results_link', 'Results link', ['placeholder' => 'https://…', 'instructions' => 'e.g. the online results portal.']),
         tjs_file('timetable_file', 'Exam Timetable file', array_merge(tjs_half(), ['mime_types' => 'pdf, doc, docx, xls, xlsx', 'instructions' => 'Upload the current timetable…'])),
         tjs_f('url', 'timetable_link', '…or Exam Timetable link', array_merge(tjs_half(), ['placeholder' => 'https://…', 'instructions' => 'Used only when no file is uploaded.'])),
+
+        tjs_tab('Exam Timetable'),
+        tjs_heading('Exam Timetable popup', 'Clicking the "Exam Timetable" card opens a popup listing these timetables. Add a <strong>Schedule</strong> (e.g. November / December 2026 – End Semester Theory Examinations Schedule), inside it one <strong>Section</strong> per group (e.g. UG Programmes – Regulation 2021), and inside each section one <strong>row per programme</strong> with its PDF. Drag ☰ to re-order. While this tab is empty, the card opens the file / link from the Quick links tab instead.'),
+        tjs_repeater('timetable_groups', 'Schedules', '+ Add Schedule', [
+            tjs_text('heading', 'Schedule heading', ['required' => 1, 'placeholder' => 'e.g. November / December 2026 – End Semester Theory Examinations Schedule']),
+            tjs_repeater('sections', 'Sections', '+ Add Section', [
+                tjs_text('title', 'Section title (optional)', ['placeholder' => 'e.g. UG Programmes – Regulation 2021']),
+                tjs_repeater('items', 'Programmes', '+ Add Programme', [
+                    tjs_text('label', 'Programme / title', ['required' => 1, 'placeholder' => 'e.g. B.E. Computer Science and Engineering', 'wrapper' => ['width' => '55']]),
+                    tjs_file('file', 'PDF', ['required' => 1, 'mime_types' => 'pdf', 'instructions' => '', 'wrapper' => ['width' => '45']]),
+                ], ['layout' => 'table']),
+            ]),
+        ]),
 
         tjs_tab('About'),
         tjs_heading('About', 'Sidebar: About (also opened by the "Guidelines" card).'),

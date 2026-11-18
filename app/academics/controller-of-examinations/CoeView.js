@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import ExamTimetableModal from "./ExamTimetableModal";
 
 const CATEGORIES = [
   { id: "about", label: "About" },
@@ -20,16 +21,65 @@ function Pending({ text }) {
   return <p className="tjs-dept-pending">{text}</p>;
 }
 
+function UpdateItem({ u, hidden }) {
+  const inner = (
+    <>
+      {u.title}
+      {u.isNew && <span className="tjs-coe-update-new">New</span>}
+    </>
+  );
+  return u.url ? (
+    <a className="tjs-coe-update" href={u.url} target="_blank" rel="noopener" tabIndex={hidden ? -1 : undefined}>
+      {inner}
+    </a>
+  ) : (
+    <span className="tjs-coe-update">{inner}</span>
+  );
+}
+
+// "📌 Updates:" bar under the page title. One update sits in the middle; several
+// scroll slowly from right to left (a second copy keeps the loop seamless) and
+// pause while the pointer is over them.
+function UpdatesBar({ updates }) {
+  if (!updates.length) return null;
+  const scrolling = updates.length > 1;
+  return (
+    <div className={"tjs-coe-updates" + (scrolling ? " is-scrolling" : "")} role="region" aria-label="Updates">
+      <span className="tjs-coe-updates-label">
+        <i className="ri-pushpin-2-fill" aria-hidden="true"></i> Updates:
+      </span>
+      <div className="tjs-coe-updates-window">
+        <div className="tjs-coe-updates-track" style={scrolling ? { animationDuration: `${Math.max(18, updates.length * 9)}s` } : undefined}>
+          {updates.map((u, i) => (
+            <UpdateItem u={u} key={"a" + i} />
+          ))}
+          {scrolling &&
+            updates.map((u, i) => (
+              <span aria-hidden="true" className="tjs-coe-updates-copy" key={"b" + i}>
+                <UpdateItem u={u} hidden />
+              </span>
+            ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // coe: see getCoe() in lib/wordpress.js
 export default function CoeView({ coe }) {
   const [activeCat, setActiveCat] = useState("about");
+  const [timetableOpen, setTimetableOpen] = useState(false);
+  const closeTimetable = useCallback(() => setTimetableOpen(false), []);
   const { contact } = coe;
   const hasContact = contact.address || contact.email || contact.phone || contact.hours;
 
   // Results / Exam Timetable open their link; Circulars / Guidelines open a sidebar section.
   const quickLinks = [
     { id: "results", label: "Results", icon: "ri-file-list-3-line", href: coe.resultsLink },
-    { id: "timetable", label: "Exam Timetable", icon: "ri-calendar-2-line", href: coe.timetableLink },
+    // Opens the Exam Timetable popup when schedules are set up; otherwise the single file / link.
+    coe.timetable.length
+      ? { id: "timetable", label: "Exam Timetable", icon: "ri-calendar-2-line", popup: true }
+      : { id: "timetable", label: "Exam Timetable", icon: "ri-calendar-2-line", href: coe.timetableLink },
     { id: "circulars", label: "Circulars", icon: "ri-megaphone-line", tab: "circulars" },
     { id: "guidelines", label: "Guidelines", icon: "ri-information-line", tab: "about" },
   ];
@@ -52,6 +102,8 @@ export default function CoeView({ coe }) {
             Controller of Examinations
           </h2>
 
+          <UpdatesBar updates={coe.updates} />
+
           <div className="tjs-coe-quicklinks">
             {quickLinks.map((q) => {
               const inner = (
@@ -62,6 +114,13 @@ export default function CoeView({ coe }) {
                   {q.label}
                 </>
               );
+              if (q.popup) {
+                return (
+                  <button type="button" key={q.id} className="tjs-coe-quicklink" aria-haspopup="dialog" onClick={() => setTimetableOpen(true)}>
+                    {inner}
+                  </button>
+                );
+              }
               if (q.tab) {
                 return (
                   <button type="button" key={q.id} className="tjs-coe-quicklink" onClick={() => setActiveCat(q.tab)}>
@@ -201,6 +260,8 @@ export default function CoeView({ coe }) {
           </div>
         </section>
       </div>
+
+      {timetableOpen && <ExamTimetableModal timetable={coe.timetable} onClose={closeTimetable} />}
     </>
   );
 }

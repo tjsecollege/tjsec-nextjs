@@ -1492,6 +1492,60 @@ p.tjs-iv-step-desc { color: var(--rs-text-primary); font-size: 13px; margin: 0; 
 /* ---- approvals-viewer.css ---- */
 .tjs-approvals-layout { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; overflow-x: hidden; }
 .tjs-approvals-sidebar { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--rs-border-primary); border-radius: 10px; overflow: hidden; background: #fff; }
+/* COE "Updates" bar (CoeView.js UpdatesBar) */
+.tjs-coe-updates { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; padding: 10px 16px; border: 1px solid rgba(236, 106, 64, 0.35); border-radius: 10px; background: rgba(236, 106, 64, 0.1); overflow: hidden; }
+.tjs-coe-updates:not(.is-scrolling) { justify-content: center; }
+.tjs-coe-updates-label { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #c2410c; white-space: nowrap; }
+.tjs-coe-updates-label i { font-size: 17px; transform: rotate(-20deg); }
+.tjs-coe-updates-window { min-width: 0; overflow: hidden; }
+.tjs-coe-updates.is-scrolling .tjs-coe-updates-window { flex: 1 1 auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.tjs-coe-updates-track { display: flex; align-items: center; gap: 14px; width: max-content; }
+.tjs-coe-updates.is-scrolling .tjs-coe-updates-track { padding-right: 14px; animation: tjs-coe-updates-scroll linear infinite; }
+.tjs-coe-updates.is-scrolling:hover .tjs-coe-updates-track,
+.tjs-coe-updates.is-scrolling:focus-within .tjs-coe-updates-track { animation-play-state: paused; }
+@keyframes tjs-coe-updates-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tjs-coe-updates-copy { display: contents; }
+/* A single update does not scroll: let it wrap instead of being cut off on small screens. */
+.tjs-coe-updates:not(.is-scrolling) .tjs-coe-updates-track { width: auto; max-width: 100%; }
+.tjs-coe-updates:not(.is-scrolling) .tjs-coe-update { white-space: normal; flex-wrap: wrap; }
+.tjs-coe-update { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; background: #fff; color: var(--rs-theme-blue); font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(3, 3, 3, 0.06); }
+a.tjs-coe-update:hover { color: var(--rs-theme-orange, #ec6a40); }
+.tjs-coe-update-new { padding: 1px 7px; border-radius: 10px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; animation: tjs-coe-new-blink 1.4s ease-in-out infinite; }
+@keyframes tjs-coe-new-blink { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .tjs-coe-updates.is-scrolling .tjs-coe-updates-track, .tjs-coe-update-new { animation: none; }
+  .tjs-coe-updates.is-scrolling .tjs-coe-updates-window { overflow-x: auto; }
+}
+@media (max-width: 575px) {
+  .tjs-coe-updates { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .tjs-coe-updates-window { width: 100%; }
+}
+/* COE "Exam Timetable" popup (ExamTimetableModal.js) */
+.tjs-coe-modal-backdrop { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; background: rgba(13, 17, 45, 0.6); animation: tjs-modal-fade-in 0.15s ease; }
+.tjs-coe-modal { display: flex; flex-direction: column; width: 100%; max-width: 1100px; max-height: calc(100vh - 80px); background: #fff; border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); overflow: hidden; }
+.tjs-coe-modal-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--rs-border-primary); }
+.tjs-coe-modal-head h3 { margin: 0; font-size: 21px; color: var(--rs-text-primary, #1c1c1c); }
+.tjs-coe-modal-close { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #555; font-size: 24px; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.tjs-coe-modal-close:hover, .tjs-coe-modal-close:focus-visible { background: rgba(44, 51, 112, 0.08); color: var(--rs-theme-blue); }
+.tjs-coe-modal-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 22px 22px 8px; }
+.tjs-coe-tt-group + .tjs-coe-tt-group { margin-top: 30px; }
+.tjs-coe-tt-heading { max-width: 780px; margin: 4px auto 18px; text-align: center; font-size: 20px; line-height: 1.35; color: var(--rs-theme-blue); }
+.tjs-coe-tt-section { margin-bottom: 18px; padding: 16px; border: 1px solid var(--rs-border-primary); border-radius: 10px; }
+.tjs-coe-tt-section-title { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--rs-theme-blue); font-size: 16px; color: var(--rs-theme-blue); }
+.tjs-coe-tt-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border: 1px solid var(--rs-border-primary); border-radius: 8px; color: var(--rs-text-primary, #1c1c1c); transition: border-color 0.2s ease, background-color 0.2s ease; }
+.tjs-coe-tt-row + .tjs-coe-tt-row { margin-top: 8px; }
+.tjs-coe-tt-row:hover, .tjs-coe-tt-row:focus-visible { border-color: var(--rs-theme-blue); background: rgba(44, 51, 112, 0.03); }
+.tjs-coe-tt-label { font-size: 15px; }
+.tjs-coe-tt-view { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 6px; background: rgba(220, 38, 38, 0.08); color: #b91c1c; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; transition: background-color 0.2s ease, color 0.2s ease; }
+.tjs-coe-tt-row:hover .tjs-coe-tt-view { background: #b91c1c; color: #fff; }
+@media (max-width: 575px) {
+  .tjs-coe-modal-backdrop { padding: 12px 8px; }
+  .tjs-coe-modal { max-height: calc(100vh - 24px); }
+  .tjs-coe-modal-body { padding: 16px 12px 4px; }
+  .tjs-coe-tt-heading { font-size: 17px; }
+  .tjs-coe-tt-section { padding: 12px; }
+  .tjs-coe-tt-label { font-size: 14px; }
+}
 .tjs-coe-quicklinks { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
 .tjs-coe-quicklink {
     flex: 1 1 160px; display: flex; flex-direction: column; align-items: center; gap: 10px;
