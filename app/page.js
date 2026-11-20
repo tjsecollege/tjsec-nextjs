@@ -2,7 +2,8 @@ import fs from "fs";
 import path from "path";
 import Script from "next/script";
 import HomeTestimonials from "./components/HomeTestimonials";
-import { getAlumni, getPlacements } from "@/lib/wordpress";
+import { getAlumni, getEvents, getPlacements, getPosts } from "@/lib/wordpress";
+import { DEFAULT_VENUE, formatDate, formatEventDate } from "@/lib/events";
 
 // Home page's own section markup (banner, about, courses, etc.) — kept
 // verbatim as one HTML fragment for the same reason as the rest of the
@@ -52,6 +53,95 @@ async function recruitersGrid() {
 <label for="rs-recruiters-more" class="rs-recruiters-more"><span class="is-more">Show More</span><span class="is-less">Show Less</span><i class="ri-arrow-down-s-line"></i></label>`;
 }
 
+// "Upcoming Campus Events" cards and the scrolling "Upcoming Events" bar, from
+// WordPress → Events (the same events as the /events page).
+const EVENTS_SECTION = /<!-- event area start -->[\s\S]*?<!-- event area end -->/;
+const EVENT_CARDS_SLOT = /<!-- tjs:event-cards[^>]*-->/;
+const TICKER_SECTION = /<!-- upcoming events ticker start -->[\s\S]*?<!-- upcoming events ticker end -->/;
+const TICKER_SLOT = /<!-- tjs:event-ticker[^>]*-->/;
+const HOME_EVENT_CARDS = 4;
+const EVENT_FALLBACK_IMAGE = "/assets/images/campus/campus-road-01.jpg";
+
+function eventCardHtml(event, i, upcoming) {
+  const href = `/events#${event.id}`;
+  const date = formatEventDate(event.startDate, event.endDate) || "Date to be announced";
+  const time = event.time || (upcoming ? "Time to be announced" : "");
+  return `<div class="rs-event-item wow fadeIn" data-wow-delay=".${3 + i}s" data-wow-duration="1s">
+  <div class="rs-event-shape"><img loading="lazy" src="/assets/images/shape/three-line-shape.webp" alt=""></div>
+  <div class="rs-event-thumb"><a href="${href}"><img loading="lazy" src="${escapeHtml(event.image || EVENT_FALLBACK_IMAGE)}" alt="${escapeHtml(event.title)}"></a></div>
+  <div class="rs-event-content">
+    <div class="rs-event-meta">
+      <span class="rs-event-meta-item"><i class="ri-calendar-line"></i>${escapeHtml(date)}</span>
+      ${time ? `<span class="rs-event-meta-item"><i class="ri-time-line"></i>${escapeHtml(time)}</span>` : ""}
+    </div>
+    <h5 class="rs-event-title"><a href="${href}">${escapeHtml(event.title)}</a></h5>
+    <span class="rs-event-meta-item"><i class="ri-map-2-line"></i>${escapeHtml(event.venue || DEFAULT_VENUE)}</span>
+  </div>
+</div>`;
+}
+
+// Two copies of the list keep the scroll seamless; longer lists scroll for longer
+// so the speed stays about the same.
+function tickerHtml(events) {
+  const items = (hidden) =>
+    events
+      .map((e) => {
+        const label = `${e.title} (${formatEventDate(e.startDate, e.endDate) || "Date will be announced later"})`;
+        return `<li><a href="/events#${e.id}"${hidden ? ' tabindex="-1"' : ""}>${escapeHtml(label)}</a></li>`;
+      })
+      .join("");
+  const style = `animation-duration:${Math.max(18, events.length * 14)}s`;
+  return `<ul class="rs-events-ticker-list" style="${style}">${items(false)}</ul>
+<ul class="rs-events-ticker-list" aria-hidden="true" style="${style}">${items(true)}</ul>`;
+}
+
+// Cards: the next 4 upcoming events — or, when nothing is upcoming, the 4 most
+// recent past events under "Recent Campus Events". Bar: upcoming events ticked
+// "Show in the home page Upcoming Events bar". Either is left out when empty.
+async function withEvents(html) {
+  const { upcoming, past } = await getEvents();
+  const ticker = upcoming.filter((e) => e.inTicker);
+  html = ticker.length ? html.replace(TICKER_SLOT, () => tickerHtml(ticker)) : html.replace(TICKER_SECTION, "");
+
+  const cards = (upcoming.length ? upcoming : past).slice(0, HOME_EVENT_CARDS);
+  if (!cards.length) return html.replace(EVENTS_SECTION, "");
+  let section = html.match(EVENTS_SECTION)?.[0];
+  if (!section) return html;
+  section = section.replace(EVENT_CARDS_SLOT, () => cards.map((e, i) => eventCardHtml(e, i, upcoming.length > 0)).join("\n"));
+  if (!upcoming.length) {
+    section = section.replace("Upcoming Campus Events", "Recent Campus Events").replace(/(<\/svg>\s*)Upcoming Events/, "$1Campus Events");
+  }
+  return html.replace(EVENTS_SECTION, () => section);
+}
+
+// "Read Our Latest News": the 4 newest posts from WordPress → Posts (the /blog page).
+// The section is left out while there are no posts.
+const BLOG_SECTION = /<!-- blog area start -->[\s\S]*?<!-- blog area end -->/;
+const BLOG_CARDS_SLOT = /<!-- tjs:blog-cards[^>]*-->/;
+const HOME_POSTS = 4;
+
+function postCardHtml(post, i) {
+  const href = escapeHtml(`/blog/${post.slug}`); // WordPress slugs are already URL-safe
+  const category = post.categories.map((c) => c.name).join(", ");
+  return `<div class="rs-blog-item wow fadeIn" data-wow-delay=".${3 + i}s" data-wow-duration="1s">
+  <div class="rs-blog-shape"><img loading="lazy" src="/assets/images/shape/three-line-shape.webp" alt=""></div>
+  <div class="rs-blog-thumb"><a href="${href}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${escapeHtml(post.image?.url || EVENT_FALLBACK_IMAGE)}" alt="${escapeHtml(post.image?.alt || post.title)}"></a></div>
+  <div class="rs-blog-content">
+    <div class="rs-blog-meta">
+      ${category ? `<span class="rs-blog-meta-item"><i class="ri-price-tag-3-line"></i>${escapeHtml(category)}</span>` : ""}
+      <span class="rs-blog-meta-item"><i class="ri-calendar-line"></i>${escapeHtml(formatDate(post.date))}</span>
+    </div>
+    <h5 class="rs-blog-title"><a href="${href}">${escapeHtml(post.title)}</a></h5>
+  </div>
+</div>`;
+}
+
+async function withPosts(html) {
+  const posts = (await getPosts()).slice(0, HOME_POSTS);
+  if (!posts.length) return html.replace(BLOG_SECTION, "");
+  return html.replace(BLOG_CARDS_SLOT, () => posts.map(postCardHtml).join("\n"));
+}
+
 // The template's testimonial section in home-main.html. When the Alumni page has
 // testimonials it is replaced by <HomeTestimonials>; otherwise the static one stays.
 const TESTIMONIALS_SECTION = /<!-- testimonial area start -->[\s\S]*?<!-- testimonial area end -->/;
@@ -64,7 +154,7 @@ async function alumniTestimonials() {
 }
 
 export default async function Home() {
-  const mainHtml = readContent("home-main.html").replace(RECRUITERS_SLOT, await recruitersGrid());
+  const mainHtml = await withPosts(await withEvents(readContent("home-main.html").replace(RECRUITERS_SLOT, await recruitersGrid())));
   const youtubeJs = readContent("youtube-caption.js");
   const testimonials = await alumniTestimonials();
   const match = testimonials.length ? mainHtml.match(TESTIMONIALS_SECTION) : null;

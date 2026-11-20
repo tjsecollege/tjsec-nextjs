@@ -27,7 +27,10 @@ function SimpleCard({ img, date, title, desc, onClick }) {
   );
 }
 
-function EventModal({ item, onClose }) {
+// Popup with a photo carousel, title and description. Also used by the Events page,
+// which adds item.facts ([{ icon, text }] under the title) and item.actions
+// ([{ label, href, icon }] buttons under the description).
+export function EventModal({ item, onClose }) {
   const [imgIndex, setImgIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
 
@@ -160,9 +163,31 @@ function EventModal({ item, onClose }) {
           )}
         <div className="tjs-modal-body">
           <h3 className="tjs-modal-title">{item.title}</h3>
-          {item.desc.split("\n\n").map((para, i) => (
-            <p className="tjs-modal-desc" key={i}>{para}</p>
-          ))}
+          {item.facts?.length > 0 && (
+            <ul className="tjs-modal-facts">
+              {item.facts.map((f) => (
+                <li key={f.icon + f.text}>
+                  <i className={f.icon} aria-hidden="true"></i>
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+          {(item.desc || "")
+            .split("\n\n")
+            .filter((para) => para.trim())
+            .map((para, i) => (
+              <p className="tjs-modal-desc" key={i}>{para}</p>
+            ))}
+          {item.actions?.length > 0 && (
+            <div className="tjs-modal-actions">
+              {item.actions.map((a) => (
+                <a key={a.href} className="tjs-modal-action" href={a.href} target="_blank" rel="noopener">
+                  <i className={a.icon} aria-hidden="true"></i> {a.label}
+                </a>
+              ))}
+            </div>
+          )}
           {item.category === "Hackathon" && item.person && (
             <p className="tjs-modal-person">
               <strong>Team Members:</strong> {item.person}
