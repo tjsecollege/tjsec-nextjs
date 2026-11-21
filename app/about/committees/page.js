@@ -9,7 +9,12 @@ export default async function Committees() {
     ? d.committees.map((c) => ({
         name: c.name,
         intro: c.intro || "",
+        membersTitle: c.members_title || "",
         members: Array.isArray(c.members) ? c.members : [],
+        // Extra tables shown below the main one, e.g. the Anti-Ragging Squad.
+        tables: (Array.isArray(c.tables) ? c.tables : [])
+          .map((t) => ({ title: t.title || "", members: Array.isArray(t.members) ? t.members : [] }))
+          .filter((t) => t.members.length),
       }))
     : [];
 

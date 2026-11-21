@@ -2161,3 +2161,8 @@ a.tjs-coe-quicklink:hover { color: var(--rs-theme-blue); }
   .tjs-post-content .wp-block-gallery, .tjs-post-content .wp-block-gallery.columns-4 { grid-template-columns: repeat(2, 1fr); }
   .tjs-post-content .alignleft, .tjs-post-content .alignright { float: none; margin: 0 0 16px; }
 }
+
+/* Committees: headings over a committee's tables (e.g. Anti-Ragging Committee / Anti-Ragging Squad) */
+.tjs-committee-body h4.tjs-committee-table-title { display: flex; align-items: center; gap: 10px; }
+.tjs-committee-table-title::before { content: ""; flex: 0 0 auto; width: 4px; height: 18px; border-radius: 2px; background: var(--rs-theme-yellow); }
+.tjs-committee-extra-table { margin-top: 30px; }

@@ -62,17 +62,27 @@ function tjs_about_governing_council_fields() {
     ];
 }
 
+/** A committee members table: S.No · Name · Designation · Position · E-Mail Id on the website. */
+function tjs_committee_members($label) {
+    return tjs_repeater('members', $label, '+ Add Member', [
+        tjs_text('name', 'Name', tjs_half()),
+        tjs_text('designation', 'Designation', tjs_half()),
+        tjs_text('position', 'Position', tjs_half()),
+        tjs_text('email', 'Email (optional)', tjs_half()),
+    ], ['layout' => 'table']);
+}
+
 function tjs_about_committees_fields() {
     return [
         tjs_repeater('committees', 'Committees', '+ Add Committee', [
             tjs_text('name', 'Committee name', ['required' => 1, 'placeholder' => 'e.g. Internal Committee (ICC)']),
             tjs_editor('intro', 'Intro content (optional, shown above the members table)'),
-            tjs_repeater('members', 'Members', '+ Add Member', [
-                tjs_text('name', 'Name', tjs_half()),
-                tjs_text('designation', 'Designation', tjs_half()),
-                tjs_text('position', 'Position', tjs_half()),
-                tjs_text('email', 'Email (optional)', tjs_half()),
-            ], ['layout' => 'table']),
+            tjs_text('members_title', 'Members table heading (optional)', ['placeholder' => 'e.g. Anti-Ragging Committee', 'instructions' => 'Shown above the members table — useful when the committee has more tables below.']),
+            tjs_committee_members('Members'),
+            tjs_repeater('tables', 'More tables (optional)', '+ Add Table', [
+                tjs_text('title', 'Table heading', ['required' => 1, 'placeholder' => 'e.g. Anti-Ragging Squad']),
+                tjs_committee_members('Members'),
+            ], ['collapsed' => 'title', 'instructions' => 'Extra members tables shown below the main one, each under its own heading.']),
         ], ['collapsed' => 'name']),
     ];
 }
@@ -170,9 +180,11 @@ add_action('rest_api_init', function () {
                 }
                 [, , , $field_names] = $pages[$slug];
                 $post_id = 'about_' . str_replace('-', '_', $slug);
+                // ?raw=1 (editors only): stored values, for imports that read, change and save back.
+                $format = !($request->get_param('raw') && current_user_can('edit_posts'));
                 $out = [];
                 foreach ($field_names as $name) {
-                    $out[$name] = get_field($name, $post_id);
+                    $out[$name] = get_field($name, $post_id, $format);
                 }
                 return $out;
             },

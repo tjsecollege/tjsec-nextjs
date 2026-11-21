@@ -61,7 +61,14 @@ export default function CommitteesView({ committees }) {
           {open === i && (
             <div className="tjs-committee-body">
               {c.intro && <Html html={c.intro} />}
+              {c.membersTitle && <h4 className="tjs-committee-table-title">{c.membersTitle}</h4>}
               <MembersTable members={c.members} />
+              {c.tables.map((t, j) => (
+                <div className="tjs-committee-extra-table" key={t.title + j}>
+                  {t.title && <h4 className="tjs-committee-table-title">{t.title}</h4>}
+                  <MembersTable members={t.members} />
+                </div>
+              ))}
             </div>
           )}
         </div>

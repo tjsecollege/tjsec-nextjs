@@ -42,15 +42,13 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/assets/css/vendor/bootstrap.min.css" />
         <link rel="stylesheet" href="/assets/css/vendor/animate.min.css" />
         <link rel="stylesheet" href="/assets/css/plugins/swiper.min.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/flatpickr.min.css" />
-        <link rel="stylesheet" href="/assets/css/plugins/nouislider.min.css" />
         <link rel="stylesheet" href="/assets/css/vendor/magnific-popup.css" />
         <link rel="stylesheet" href="/assets/css/vendor/odometer.min.css" />
         <link rel="stylesheet" href="/assets/css/vendor/spacing.css" />
         <link rel="stylesheet" href="/assets/css/vendor/remixicon.css" />
         <link rel="stylesheet" href="/assets/css/main.css?=30" />
         {/* Consolidated page-specific overrides (was an inline <style> block in the original file) */}
-        <link rel="stylesheet" href="/assets/css/tjs-custom-styles.css?=228" />
+        <link rel="stylesheet" href="/assets/css/tjs-custom-styles.css?=229" />
       </head>
       <body className="rs-smoother-yes">
         <div dangerouslySetInnerHTML={{ __html: headerHtml }} />
@@ -69,10 +67,7 @@ export default function RootLayout({ children }) {
         <Script src="/assets/js/plugins/meanmenu.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/swiper.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/wow.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/plugins/jarallax.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/vendor/magnific-popup.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/vendor/isotope.pkgd.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/vendor/imagesloaded.pkgd.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/vendor/ajax-form.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/lenis.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/gsap.min.js" strategy="afterInteractive" />
@@ -80,10 +75,8 @@ export default function RootLayout({ children }) {
         <Script src="/assets/js/plugins/rs-scroll-trigger.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/rs-splitText.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/jquery.appear.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/plugins/flatpickr.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/plugins/nouislider.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/vendor/odometer.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/main.js?=4" strategy="afterInteractive" />
+        <Script src="/assets/js/main.js?=5" strategy="afterInteractive" />
 
         <Script
           id="tjs-chatbot-inline"

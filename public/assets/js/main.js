@@ -113,31 +113,9 @@
         },
     });
 
-    /* jarallax js */
-    jarallax(document.querySelectorAll('.jarallax'), {
-        speed: 0.5,
-    });
-
-    /* Nice Select Js */
-    // $("select").niceSelect();
-
     /* MagnificPopup video view */
     $(".popup-video").magnificPopup({
         type: "iframe",
-    });
-
-    // date picker
-    flatpickr("#rs-date", {
-        dateFormat: "F j, Y"
-    });
-
-
-    // time picker
-    flatpickr("#rs-time", {
-        enableTime: true,
-        noCalendar: true,
-        dateFormat: "h:i K",
-        time_24hr: false
     });
 
 
@@ -499,30 +477,6 @@
                 parent.classList.remove("page-sidebar-active");
             }
         });
-
-        /* slider-rang js */
-        var slider1 = document.getElementById('slider-range'); // Changed variable name to slider1
-        var minValue = 0;
-        var maxValue = 2500;
-        if ($("#slider-range").length) {
-            noUiSlider.create(slider1, {
-                start: [0, 1100],
-                connect: true,
-                range: {
-                    'min': minValue,
-                    'max': maxValue
-                }
-            });
-
-            var amount1 = document.getElementById('amount'); // Changed variable name to amount1
-            slider1.noUiSlider.on('update', function (values, handle) {
-                amount1.value = "$" + values[0] + " - $" + values[1];
-            });
-
-            $('#filter-btn').on('click', function () {
-                $('.filter-widget').slideToggle(1000);
-            });
-        }
 
         /* Mobile Menu Js */
         $("#mobile-menu").meanmenu({
