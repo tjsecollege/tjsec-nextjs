@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import Script from "next/script";
 import HomeTestimonials from "./components/HomeTestimonials";
-import { getAlumni, getEvents, getPlacements, getPosts } from "@/lib/wordpress";
+import { getAlumni, getEvents, getHome, getPlacements, getPosts } from "@/lib/wordpress";
 import { DEFAULT_VENUE, formatDate, formatEventDate } from "@/lib/events";
 
 // Home page's own section markup (banner, about, courses, etc.) — kept
@@ -114,6 +114,36 @@ async function withEvents(html) {
   return html.replace(EVENTS_SECTION, () => section);
 }
 
+// The "Notice" box: WordPress → Home Page → Notices. The template's first notice
+// (between the tjs:notices markers in home-main.html) is reused as the markup
+// for each one; with no notices in WordPress the template's own items stay.
+const NOTICES = /<!-- tjs:notices start[^>]*-->([\s\S]*?)<!-- tjs:notices end -->/;
+
+function noticeHtml(template, notice) {
+  let html = template.replace(/(<h6 class="rs-notice-title[^"]*">)[^<]*(<\/h6>)/, (m, a, b) => a + escapeHtml(notice.title) + b);
+  html = notice.subtitle
+    ? html.replace(/(<\/svg>)\s*[^<]*(<\/span>)/, (m, a, b) => `${a} ${escapeHtml(notice.subtitle)} ${b}`)
+    : html.replace(/<span class="rs-notice-date">[\s\S]*?<\/svg>[^<]*<\/span>/, "");
+  if (!notice.url) return html.replace(/<div class="rs-notice-link">[\s\S]*?<\/a>\s*<\/div>/, "");
+  const label = escapeHtml(`${notice.isFile ? "Open" : "Go to"} ${notice.title}`);
+  // The title opens the same PDF / link as the icon.
+  const target = notice.isFile ? ' target="_blank" rel="noopener"' : "";
+  html = html.replace(/(<h6 class="rs-notice-title[^"]*">)([^<]*)(<\/h6>)/, (m, a, title, b) => `${a}<a href="${escapeHtml(notice.url)}"${target}>${title}</a>${b}`);
+  return html.replace(/<a href="[^"]*" download>([\s\S]*?)<\/a>/, (m, svg) =>
+    notice.isFile
+      ? `<a href="${escapeHtml(notice.url)}" target="_blank" rel="noopener" aria-label="${label}" title="${label}">${svg}</a>`
+      : `<a href="${escapeHtml(notice.url)}" aria-label="${label}" title="${label}"><i class="ri-arrow-right-up-line"></i></a>`
+  );
+}
+
+async function withNotices(html) {
+  const { notices } = await getHome();
+  const match = html.match(NOTICES);
+  if (!match || !notices.length) return html;
+  const template = match[1].match(/<div class="rs-notice-item">[\s\S]*?(?=<div class="rs-notice-item">|$)/)[0].trimEnd();
+  return html.replace(NOTICES, () => notices.map((n) => noticeHtml(template, n)).join("\n"));
+}
+
 // "Read Our Latest News": the 4 newest posts from WordPress → Posts (the /blog page).
 // The section is left out while there are no posts.
 const BLOG_SECTION = /<!-- blog area start -->[\s\S]*?<!-- blog area end -->/;
@@ -154,7 +184,7 @@ async function alumniTestimonials() {
 }
 
 export default async function Home() {
-  const mainHtml = await withPosts(await withEvents(readContent("home-main.html").replace(RECRUITERS_SLOT, await recruitersGrid())));
+  const mainHtml = await withNotices(await withPosts(await withEvents(readContent("home-main.html").replace(RECRUITERS_SLOT, await recruitersGrid()))));
   const youtubeJs = readContent("youtube-caption.js");
   const testimonials = await alumniTestimonials();
   const match = testimonials.length ? mainHtml.match(TESTIMONIALS_SECTION) : null;

@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import DeptPhotoSlider from "./DeptPhotoSlider";
 import ZoomableImage from "./ZoomableImage";
+import MediaGallery from "./MediaGallery";
 
 function parseYear(date) {
   const match = /(\d{4})(?!.*\d{4})/.exec(date || "");
@@ -45,10 +46,13 @@ export default function YearGroupedVisits({ items, title = "Events" }) {
         {yearItems.map((item, i) => (
           <div className="tjs-ivy-entry" key={item.title + item.date + i}>
             <div className="tjs-dept-media-row">
-              {/* No photos yet: no empty image column, the text takes the full width. */}
-              {item.imgs && item.imgs.length > 0 && (
+              {/* No photos or videos: no empty media column, the text takes the full width.
+                  With videos (Gallery page): photos and videos share one gallery and popup. */}
+              {(item.imgs?.length > 0 || item.videos?.length > 0) && (
                 <div className="tjs-dept-media-row-img">
-                  {item.imgs.length > 1 ? (
+                  {item.videos?.length > 0 ? (
+                    <MediaGallery images={item.imgs || []} videos={item.videos} title={item.title} />
+                  ) : item.imgs.length > 1 ? (
                     <DeptPhotoSlider images={item.imgs} />
                   ) : (
                     <ZoomableImage src={item.imgs[0].src} alt={item.imgs[0].alt} />

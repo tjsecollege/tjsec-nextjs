@@ -2166,3 +2166,23 @@ a.tjs-coe-quicklink:hover { color: var(--rs-theme-blue); }
 .tjs-committee-body h4.tjs-committee-table-title { display: flex; align-items: center; gap: 10px; }
 .tjs-committee-table-title::before { content: ""; flex: 0 0 auto; width: 4px; height: 18px; border-radius: 2px; background: var(--rs-theme-yellow); }
 .tjs-committee-extra-table { margin-top: 30px; }
+
+/* Home "Notice" box: notices that link to a page (WordPress → Home Page) */
+.rs-faculty-one .rs-notice-wrapper .rs-notice-link i { font-size: 21px; line-height: 1; color: var(--rs-title-primary); transition: color 0.3s; }
+.rs-faculty-one .rs-notice-wrapper .rs-notice-link a:hover i { color: var(--rs-theme-yellow); }
+.rs-faculty-one .rs-notice-wrapper .rs-notice-title a { color: inherit; transition: color 0.3s; }
+.rs-faculty-one .rs-notice-wrapper .rs-notice-title a:hover { color: var(--rs-theme-yellow); }
+
+/* Gallery (Campus Life): photos + videos in one gallery (app/departments/MediaGallery.js) */
+.tjs-media-video-poster { display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; position: relative; }
+.tjs-media-video-poster video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; pointer-events: none; }
+.tjs-media-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(236, 106, 64, 0.92); color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); pointer-events: none; transition: transform 0.2s ease; }
+.tjs-media-video-poster:hover .tjs-media-play { transform: translate(-50%, -50%) scale(1.08); }
+.tjs-media-play.is-small { width: 30px; height: 30px; font-size: 17px; }
+.tjs-media-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 12px; }
+.tjs-media-thumb { position: relative; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; aspect-ratio: 4 / 3; opacity: 0.75; transition: opacity 0.2s ease, border-color 0.2s ease; }
+.tjs-media-thumb:hover { opacity: 1; }
+.tjs-media-thumb.active { opacity: 1; border-color: var(--rs-theme-yellow); }
+.tjs-media-thumb img, .tjs-media-thumb video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tjs-media-zoom-video { width: min(92vw, 1200px); height: auto; max-height: 88vh; border-radius: 6px; background: #000; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); cursor: default; }
+.tjs-media-counter { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); color: rgba(255, 255, 255, 0.85); font-size: 14px; font-weight: 600; letter-spacing: 0.5px; }
