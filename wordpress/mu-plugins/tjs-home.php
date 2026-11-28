@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: TJS Home Page
- * Description: Editing screen for parts of the website's home page (tjs-nextjs /). Notices: the "Notice" box beside the programmes. Read via GET /wp-json/tjs/v1/home.
+ * Description: Editing screen for the website's home page (tjs-nextjs /): Notices, About, Inside T.J.S (count box + three tabs of photo cards), Campus Life, the photo strip and the Placements banner. Empty fields keep the template's own text and photos. Read via GET /wp-json/tjs/v1/home.
  * Version: 1.0.0
  *
  * Requires "Secure Custom Fields" and reuses the field builders from tjs-departments.php
@@ -32,16 +32,85 @@ add_action('acf/init', function () {
     ]);
 });
 
-function tjs_home_fields() {
+/** A button: its text and where it goes (a site path like /about, or a full https:// link). */
+function tjs_home_button($prefix, $label) {
     return [
-        tjs_heading('Notices', 'The “Notice” box on the home page, beside the programmes. Notices show in this order — drag the ☰ handle to re-order, <strong>–</strong> to remove. Click <strong>Save Home Page</strong> when done.'),
+        tjs_text($prefix . '_text', $label . ' – text', tjs_half()),
+        tjs_text($prefix . '_link', $label . ' – link', array_merge(tjs_half(), ['placeholder' => 'e.g. /about or https://…'])),
+    ];
+}
+
+/** Cards of one "Inside T.J.S" tab: photo, title and an optional link. */
+function tjs_home_cards($name, $label) {
+    return tjs_repeater($name, $label, '+ Add Card', [
+        tjs_image('image', 'Photo', ['wrapper' => ['width' => '25']]),
+        tjs_text('title', 'Title', ['required' => 1, 'wrapper' => ['width' => '45']]),
+        tjs_text('link', 'Link (optional)', ['placeholder' => 'e.g. /departments/cse', 'wrapper' => ['width' => '30']]),
+    ], ['layout' => 'table']);
+}
+
+function tjs_home_fields() {
+    $keep = 'Fields left empty keep the text and photos the website shows now.';
+    return array_merge([
+        tjs_tab('Notices'),
+        tjs_heading('Notices','The “Notice” box on the home page, beside the programmes. Notices show in this order — drag the ☰ handle to re-order, <strong>–</strong> to remove. Click <strong>Save Home Page</strong> when done.'),
         tjs_repeater('notices', 'Notices', '+ Add Notice', [
             tjs_text('title', 'Title', ['required' => 1, 'placeholder' => 'e.g. Admission Notice', 'wrapper' => ['width' => '50']]),
             tjs_text('subtitle', 'Line under the title (optional)', ['placeholder' => 'e.g. Academic Year 2027-2028', 'wrapper' => ['width' => '50']]),
             tjs_file('file', 'PDF (optional)', ['mime_types' => 'pdf', 'instructions' => 'Opens when the icon is clicked.', 'wrapper' => ['width' => '50']]),
             tjs_f('url', 'link', '…or link (optional)', ['placeholder' => 'https://www.tjsec.ac.in/…', 'instructions' => 'Used only when no PDF is uploaded.', 'wrapper' => ['width' => '50']]),
         ], ['collapsed' => 'title']),
-    ];
+
+        tjs_tab('About'),
+        tjs_heading('About', 'The “About T.J.S Engineering College” block below the programmes. ' . $keep),
+        tjs_text('about_subtitle', 'Small heading', array_merge(tjs_half(), ['placeholder' => 'About T.J.S Engineering College'])),
+        tjs_text('about_title', 'Title', array_merge(tjs_half(), ['placeholder' => 'Prosperity Through Technology'])),
+        tjs_textarea('about_text', 'Text', ['rows' => 4]),
+        tjs_image('about_image_1', 'Photo 1 (top)', tjs_half()),
+        tjs_image('about_image_2', 'Photo 2 (bottom)', tjs_half()),
+        tjs_repeater('about_points', 'Points (with ✓ ticks)', '+ Add Point', [
+            tjs_text('text', 'Point', ['required' => 1]),
+        ], ['layout' => 'table']),
+        tjs_text('about_card_title', 'Highlight card – title', array_merge(tjs_half(), ['placeholder' => '90% Placement Record'])),
+        tjs_textarea('about_card_text', 'Highlight card – text', array_merge(tjs_half(), ['rows' => 2])),
+    ], tjs_home_button('about_button', 'Button'), [
+
+        tjs_tab('Inside T.J.S'),
+        tjs_heading('Inside T.J.S', 'The dark-blue block with the student count, the Notice box and the three tabs of photo cards. ' . $keep),
+        tjs_text('inside_subtitle', 'Small heading', array_merge(tjs_half(), ['placeholder' => 'Explore Life at T.J.S'])),
+        tjs_text('inside_title', 'Title', array_merge(tjs_half(), ['placeholder' => 'Inside T.J.S Engineering College'])),
+        tjs_text('stat_number', 'Count', array_merge(tjs_half(), ['placeholder' => '5000+'])),
+        tjs_text('stat_label', 'Count label', array_merge(tjs_half(), ['placeholder' => 'Students Enrolled'])),
+    ], tjs_home_button('stat_button', 'Count box button'), [
+        tjs_text('tab1_label', 'Tab 1 name', ['placeholder' => 'Departments']),
+        tjs_home_cards('tab1_cards', 'Tab 1 cards'),
+        tjs_text('tab2_label', 'Tab 2 name', ['placeholder' => 'Programs & Facilities']),
+        tjs_home_cards('tab2_cards', 'Tab 2 cards'),
+        tjs_text('tab3_label', 'Tab 3 name', ['placeholder' => 'Achievements']),
+        tjs_home_cards('tab3_cards', 'Tab 3 cards'),
+
+        tjs_tab('Campus Life'),
+        tjs_heading('Campus Life', 'The “T.J.S Campus Life Where Learning Meets Living” block with the sliding photo cards. ' . $keep),
+        tjs_text('campus_subtitle', 'Small heading', array_merge(tjs_half(), ['placeholder' => 'Experience Campus Life'])),
+        tjs_text('campus_title', 'Title', array_merge(tjs_half(), ['placeholder' => 'T.J.S Campus Life Where Learning Meets Living'])),
+        tjs_textarea('campus_text', 'Text', ['rows' => 3]),
+        tjs_repeater('campus_cards', 'Photo cards (slider)', '+ Add Card', [
+            tjs_image('image', 'Photo', ['wrapper' => ['width' => '35']]),
+            tjs_text('title', 'Title', ['required' => 1, 'wrapper' => ['width' => '65']]),
+        ], ['layout' => 'table']),
+
+        tjs_tab('Photo Strip'),
+        tjs_heading('Photo Strip', 'The row of photos with the “Discover Campus Life” button, above the Placements banner. Six photos fill the row on computers. ' . $keep),
+        tjs_gallery('gallery_images', 'Photos'),
+    ], tjs_home_button('gallery_button', 'Button'), [
+
+        tjs_tab('Placements Banner'),
+        tjs_heading('Placements Banner', 'The large photo banner near the bottom of the home page. ' . $keep),
+        tjs_image('placement_image', 'Background photo', ['instructions' => 'A wide (landscape) photo.']),
+        tjs_text('placement_subtitle', 'Small heading', array_merge(tjs_half(), ['placeholder' => 'Placements'])),
+        tjs_text('placement_title', 'Title', array_merge(tjs_half(), ['placeholder' => '90% Placement Record Across Our Programs'])),
+        tjs_textarea('placement_text', 'Text', ['rows' => 2]),
+    ], tjs_home_button('placement_button', 'Button'));
 }
 
 add_action('acf/include_fields', function () {
@@ -108,6 +177,11 @@ add_action('admin_head', function () {
     }
     ?>
     <style>
+        .acf-fields.-sidebar { padding-left: 220px !important; }
+        .acf-fields.-sidebar::before { width: 200px; }
+        .acf-tab-wrap.-left .acf-tab-group { width: 200px; }
+        .acf-tab-wrap.-left .acf-tab-group li a { font-size: 14px; padding: 12px 14px; }
+        .acf-tab-wrap.-left .acf-tab-group li.active a { color: #1d2a6b; font-weight: 600; }
         .tjs-section-heading { border-top: 0 !important; }
         .tjs-section-heading > .acf-label label { font-size: 17px; color: #1d2a6b; padding-top: 14px; }
         .tjs-section-heading .acf-input { color: #646970; line-height: 1.7; }

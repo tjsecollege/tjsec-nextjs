@@ -62,7 +62,7 @@ export default function Contact() {
               ></i>
               <h3>Email</h3>
               <p>
-                <a href="mailto:admission@tjsec.in">admission@tjsec.in</a>
+                <a href="mailto:admission@tjsec.ac.in">admission@tjsec.ac.in</a>
               </p>
             </div>
           </div>

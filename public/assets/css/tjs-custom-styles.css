@@ -2199,3 +2199,38 @@ a.tjs-coe-quicklink:hover { color: var(--rs-theme-blue); }
 .offcanvas-mobile-extras .tjs-tnea-label { font-size: 13px; padding: 8px 12px; }
 .offcanvas-mobile-extras .tjs-tnea-code { font-size: 16px; padding: 8px 14px; }
 .offcanvas-mobile-extras .tjs-tnea-badge + .offcanvas-mobile-code { margin-top: 12px; }
+
+/* Students Club: activities (content + photos/videos) above the year-wise documents */
+.tjs-club-activities { margin-top: 18px; }
+.tjs-club-activities .tjs-approvals-year-tabs-row { margin-bottom: 22px; }
+.tjs-club-activities .tjs-dept-media-row-img { top: 120px; }
+.tjs-club-activity-doc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.tjs-club-activity-doc a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--rs-border-primary); background: #fff; color: var(--rs-theme-blue); font-size: 14px; font-weight: 600; }
+.tjs-club-activity-doc a:first-child { background: var(--rs-theme-blue); border-color: var(--rs-theme-blue); color: #fff; }
+.tjs-club-activity-doc a:hover { border-color: var(--rs-theme-yellow); background: var(--rs-theme-yellow); color: #fff; }
+.tjs-club-docs-title { margin: 34px 0 4px; padding-top: 22px; border-top: 1px solid var(--rs-border-primary); color: var(--rs-theme-blue); font-size: 18px; }
+
+/* Home "Upcoming Events" bar: title · date chip (app/page.js tickerHtml) */
+a.rs-events-ticker-label:hover { color: #fff; background: var(--rs-theme-blue); }
+.rs-events-ticker-list li { gap: 10px; }
+.rs-events-ticker-list .rs-ticker-title { font-weight: 600; color: var(--rs-title-primary); }
+.rs-events-ticker-list .rs-ticker-title:hover { color: var(--rs-theme-blue); text-decoration: underline; }
+.rs-ticker-date { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; background: #fff; color: var(--rs-theme-blue); font-size: 12.5px; font-weight: 600; box-shadow: 0 1px 3px rgba(44, 51, 112, 0.12); }
+.rs-ticker-date i { color: var(--rs-theme-yellow); }
+
+/* Home Application Form: result message under the form, disabled City list */
+.tjs-form-message { margin-top: 16px; padding: 12px 16px; border-radius: 8px; font-size: 14.5px; line-height: 1.5; }
+.tjs-form-message.success { background: rgba(46, 160, 67, 0.16); border: 1px solid rgba(46, 160, 67, 0.55); color: #d7f5dd; }
+.tjs-form-message.error { background: rgba(236, 106, 64, 0.16); border: 1px solid rgba(236, 106, 64, 0.6); color: #ffd9cc; }
+.rs-contact-one .rs-contact-input select:disabled { color: rgba(255, 255, 255, 0.396); cursor: not-allowed; }
+.rs-contact-one .rs-contact-btn .rs-btn:disabled { opacity: 0.7; cursor: wait; }
+/* Selects before a choice look like the text boxes' placeholders ("Select State *" etc.) */
+.rs-contact-one .rs-contact-input select:invalid { color: rgba(255, 255, 255, 0.396); }
+.rs-contact-one .rs-contact-input select option, .rs-contact-one .rs-contact-input select optgroup { color: var(--rs-white); }
+.rs-contact-one .rs-contact-input select optgroup { font-style: normal; font-weight: 700; color: var(--rs-theme-yellow); }
+
+/* Footer: WhatsApp chat button under the email (+91 85083 53535) */
+.tjs-footer-whatsapp { margin-top: 18px; }
+.tjs-footer-col .tjs-footer-whatsapp a { display: inline-block; line-height: 0; border-radius: 40px; transition: transform 0.2s ease, filter 0.2s ease; }
+.tjs-footer-col .tjs-footer-whatsapp img { display: block; width: 240px; max-width: 100%; height: auto; }
+.tjs-footer-col .tjs-footer-whatsapp a:hover { transform: translateY(-2px); filter: brightness(1.08); }

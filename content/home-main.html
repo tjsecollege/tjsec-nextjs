@@ -9,10 +9,10 @@
 
         <!-- upcoming events ticker start -->
         <section class="rs-events-ticker">
-            <div class="rs-events-ticker-label">
+            <a class="rs-events-ticker-label" href="/events">
                 <span class="rs-events-ticker-dot"></span>
                 Upcoming Events
-            </div>
+            </a>
             <div class="rs-events-ticker-track">
                 <!-- tjs:event-ticker (filled by app/page.js from WordPress → Events) -->
             </div>
@@ -282,10 +282,10 @@
                         <div class="rs-about-wrapper">
                             <div class="rs-about-thumb-wrapper">
                                 <div class="rs-about-thumb">
-                                    <img loading="lazy" src="/assets/images/campus/building-01.jpg" alt="image">
+                                    <img loading="lazy" data-tjs-src="about_image_1" src="/assets/images/campus/building-01.jpg" alt="image">
                                 </div>
                                 <div class="rs-about-thumb">
-                                    <img loading="lazy" src="/assets/images/campus/library-01.jpg" alt="image">
+                                    <img loading="lazy" data-tjs-src="about_image_2" src="/assets/images/campus/library-01.jpg" alt="image">
                                 </div>
                             </div>
                             <div class="rs-about-content-wrapper">
@@ -299,41 +299,43 @@
                                     d="M22.6467 11.9993L24 11.2716L22.6467 10.5222V10.1666C22.6467 10.1666 23.0278 8.23413 20.862 9.24464C20.7517 9.30465 20.6924 9.36542 20.6684 9.42468L11.7367 4.47119L0 11.1884L4.43211 13.2019V12.5485C4.43211 12.5485 8.15079 10.4607 11.9625 10.4607C15.7734 10.4607 19.6092 12.4899 19.6092 12.4899V13.631L22.0563 12.3167V17.6377H21.2416V19.529L22.3248 18.7803L23.5274 19.529V17.637H22.6467V11.9993ZM22.0555 9.83803V10.1944L21.3413 9.79827C21.6017 9.62573 22.0555 9.38642 22.0555 9.83803ZM21.814 11.9251C21.737 11.9279 21.6603 11.9152 21.5883 11.8877C21.5164 11.8602 21.4507 11.8185 21.3952 11.7651C21.3398 11.7117 21.2956 11.6476 21.2655 11.5768C21.2353 11.5059 21.2198 11.4297 21.2197 11.3527C21.2197 11.2757 21.2351 11.1994 21.2652 11.1285C21.2953 11.0576 21.3393 10.9935 21.3947 10.94C21.4501 10.8865 21.5157 10.8447 21.5876 10.8172C21.6595 10.7896 21.7362 10.7768 21.8132 10.7795C21.9615 10.7848 22.102 10.8474 22.2051 10.9542C22.3082 11.0609 22.3659 11.2035 22.366 11.3519C22.3661 11.5003 22.3086 11.643 22.2056 11.7499C22.1027 11.8568 21.9623 11.9196 21.814 11.9251Z">
                                  </path>
                               </svg>
-                              About T.J.S Engineering College
+                              <span data-tjs="about_subtitle">About T.J.S Engineering College</span>
                            </span>
-                                    <h2 class="section-title rs-split-text-enable split-in-left mb-20 has-theme-blue">Prosperity Through Technology</h2>
-                                    <p class="section-desc">Established in 2009 by the T.J.Sivananda Mudaliar Educational Trust, T.J.S Engineering College is an autonomous institution on the Chennai-Vijayawada-Kolkata National Highway in Thiruvallur District, about 30 km from Chennai. With 5,000+ students and 87+ faculty across engineering, technology and management programs, we're building the next generation of industry-ready professionals.</p>
+                                    <h2 class="section-title rs-split-text-enable split-in-left mb-20 has-theme-blue" data-tjs="about_title">Prosperity Through Technology</h2>
+                                    <p class="section-desc" data-tjs="about_text">Established in 2009 by the T.J.Sivananda Mudaliar Educational Trust, T.J.S Engineering College is an autonomous institution on the Chennai-Vijayawada-Kolkata National Highway in Thiruvallur District, about 30 km from Chennai. With 5,000+ students and 87+ faculty across engineering, technology and management programs, we're building the next generation of industry-ready professionals.</p>
                                 </div>
                                 <div class="rs-about-feature">
                                     <div class="rs-about-list-wrapper">
-                                        <div class="rs-about-list-item">
+<!-- tjs:repeat about_points -->
+                                        <div data-tjs-item class="rs-about-list-item">
                                             <div class="rs-about-list-icon">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="13" viewBox="0 0 15 13">
                                                     <path d="M6.39959 12.3594C6.35715 12.3594 6.31517 12.3506 6.27629 12.3336C6.2374 12.3166 6.20246 12.2917 6.17365 12.2606L0.0817469 5.67088C0.0411367 5.62695 0.0142147 5.57213 0.00427583 5.51313C-0.00566304 5.45414 0.00181231 5.39352 0.0257871 5.33871C0.0497619 5.2839 0.0891961 5.23726 0.139263 5.20452C0.189331 5.17177 0.247859 5.15433 0.307685 5.15432H3.23999C3.28402 5.15433 3.32753 5.16378 3.3676 5.18203C3.40766 5.20029 3.44334 5.22692 3.47224 5.26014L5.50818 7.60242C5.72821 7.13208 6.15415 6.34894 6.90159 5.39466C8.00658 3.98389 10.0619 1.90909 13.5783 0.0361075C13.6463 -8.57115e-05 13.7254 -0.00947928 13.7999 0.00978174C13.8745 0.0290428 13.9391 0.0755582 13.981 0.140143C14.023 0.204728 14.0392 0.282687 14.0264 0.358628C14.0137 0.434568 13.9729 0.502968 13.9122 0.550323C13.8988 0.560815 12.5429 1.62851 10.9826 3.58417C9.54652 5.38386 7.63753 8.32663 6.69818 12.1257C6.68168 12.1925 6.6433 12.2517 6.58916 12.2941C6.53503 12.3365 6.46835 12.3594 6.39959 12.3594Z">
                                                     </path>
                                                 </svg>
                                             </div>
-                                            <p> NAAC 'A' Grade &amp; ISO 9001:2015 Certified</p>
+                                            <p data-tjs="item.text"> NAAC 'A' Grade &amp; ISO 9001:2015 Certified</p>
                                         </div>
-                                        <div class="rs-about-list-item">
+                                        <div data-tjs-item class="rs-about-list-item">
                                             <div class="rs-about-list-icon">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="13" viewBox="0 0 15 13">
                                                     <path d="M6.39959 12.3594C6.35715 12.3594 6.31517 12.3506 6.27629 12.3336C6.2374 12.3166 6.20246 12.2917 6.17365 12.2606L0.0817469 5.67088C0.0411367 5.62695 0.0142147 5.57213 0.00427583 5.51313C-0.00566304 5.45414 0.00181231 5.39352 0.0257871 5.33871C0.0497619 5.2839 0.0891961 5.23726 0.139263 5.20452C0.189331 5.17177 0.247859 5.15433 0.307685 5.15432H3.23999C3.28402 5.15433 3.32753 5.16378 3.3676 5.18203C3.40766 5.20029 3.44334 5.22692 3.47224 5.26014L5.50818 7.60242C5.72821 7.13208 6.15415 6.34894 6.90159 5.39466C8.00658 3.98389 10.0619 1.90909 13.5783 0.0361075C13.6463 -8.57115e-05 13.7254 -0.00947928 13.7999 0.00978174C13.8745 0.0290428 13.9391 0.0755582 13.981 0.140143C14.023 0.204728 14.0392 0.282687 14.0264 0.358628C14.0137 0.434568 13.9729 0.502968 13.9122 0.550323C13.8988 0.560815 12.5429 1.62851 10.9826 3.58417C9.54652 5.38386 7.63753 8.32663 6.69818 12.1257C6.68168 12.1925 6.6433 12.2517 6.58916 12.2941C6.53503 12.3365 6.46835 12.3594 6.39959 12.3594Z">
                                                     </path>
                                                 </svg>
                                             </div>
-                                            <p> AICTE Approved &amp; Anna University Affiliated</p>
+                                            <p data-tjs="item.text"> AICTE Approved &amp; Anna University Affiliated</p>
                                         </div>
-                                        <div class="rs-about-list-item">
+                                        <div data-tjs-item class="rs-about-list-item">
                                             <div class="rs-about-list-icon">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="13" viewBox="0 0 15 13">
                                                     <path d="M6.39959 12.3594C6.35715 12.3594 6.31517 12.3506 6.27629 12.3336C6.2374 12.3166 6.20246 12.2917 6.17365 12.2606L0.0817469 5.67088C0.0411367 5.62695 0.0142147 5.57213 0.00427583 5.51313C-0.00566304 5.45414 0.00181231 5.39352 0.0257871 5.33871C0.0497619 5.2839 0.0891961 5.23726 0.139263 5.20452C0.189331 5.17177 0.247859 5.15433 0.307685 5.15432H3.23999C3.28402 5.15433 3.32753 5.16378 3.3676 5.18203C3.40766 5.20029 3.44334 5.22692 3.47224 5.26014L5.50818 7.60242C5.72821 7.13208 6.15415 6.34894 6.90159 5.39466C8.00658 3.98389 10.0619 1.90909 13.5783 0.0361075C13.6463 -8.57115e-05 13.7254 -0.00947928 13.7999 0.00978174C13.8745 0.0290428 13.9391 0.0755582 13.981 0.140143C14.023 0.204728 14.0392 0.282687 14.0264 0.358628C14.0137 0.434568 13.9729 0.502968 13.9122 0.550323C13.8988 0.560815 12.5429 1.62851 10.9826 3.58417C9.54652 5.38386 7.63753 8.32663 6.69818 12.1257C6.68168 12.1925 6.6433 12.2517 6.58916 12.2941C6.53503 12.3365 6.46835 12.3594 6.39959 12.3594Z">
                                                     </path>
                                                 </svg>
                                             </div>
-                                            <p>Modern Labs, Library &amp; Campus Facilities</p>
+                                            <p data-tjs="item.text">Modern Labs, Library &amp; Campus Facilities</p>
                                         </div>
-                                    </div>
+                                    <!-- tjs:end about_points -->
+</div>
                                     <div class="rs-about-award">
                                         <div class="rs-about-award-shape">
                                             <img loading="lazy" src="/assets/images/shape/three-line-shape-two.webp" alt="image">
@@ -349,16 +351,16 @@
                                             </svg>
                                         </div>
                                         <div class="rs-about-award-content">
-                                            <h5 class="rs-about-award-title">90% Placement Record</h5>
-                                            <p class="rs-about-award-desc">Strong industry connect helping students launch their careers.</p>
+                                            <h5 class="rs-about-award-title" data-tjs="about_card_title">90% Placement Record</h5>
+                                            <p class="rs-about-award-desc" data-tjs="about_card_text">Strong industry connect helping students launch their careers.</p>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="rs-about-btn">
-                                    <a class="rs-btn has-icon hover-blue has-bg-white" href="/about">
+                                    <a class="rs-btn has-icon hover-blue has-bg-white" data-tjs-href="about_button_link" href="/about">
                                         <span class="btn-text-wrap">
-                                 <span class="text-default">More About Us</span>
-                                        <span class="text-hover">More About Us</span>
+                                 <span class="text-default" data-tjs="about_button_text">More About Us</span>
+                                        <span class="text-hover" data-tjs="about_button_text">More About Us</span>
                                         </span>
                                         
                                     </a>
@@ -429,9 +431,9 @@
                                           d="M22.6467 11.9993L24 11.2716L22.6467 10.5222V10.1666C22.6467 10.1666 23.0278 8.23413 20.862 9.24464C20.7517 9.30465 20.6924 9.36542 20.6684 9.42468L11.7367 4.47119L0 11.1884L4.43211 13.2019V12.5485C4.43211 12.5485 8.15079 10.4607 11.9625 10.4607C15.7734 10.4607 19.6092 12.4899 19.6092 12.4899V13.631L22.0563 12.3167V17.6377H21.2416V19.529L22.3248 18.7803L23.5274 19.529V17.637H22.6467V11.9993ZM22.0555 9.83803V10.1944L21.3413 9.79827C21.6017 9.62573 22.0555 9.38642 22.0555 9.83803ZM21.814 11.9251C21.737 11.9279 21.6603 11.9152 21.5883 11.8877C21.5164 11.8602 21.4507 11.8185 21.3952 11.7651C21.3398 11.7117 21.2956 11.6476 21.2655 11.5768C21.2353 11.5059 21.2198 11.4297 21.2197 11.3527C21.2197 11.2757 21.2351 11.1994 21.2652 11.1285C21.2953 11.0576 21.3393 10.9935 21.3947 10.94C21.4501 10.8865 21.5157 10.8447 21.5876 10.8172C21.6595 10.7896 21.7362 10.7768 21.8132 10.7795C21.9615 10.7848 22.102 10.8474 22.2051 10.9542C22.3082 11.0609 22.3659 11.2035 22.366 11.3519C22.3661 11.5003 22.3086 11.643 22.2056 11.7499C22.1027 11.8568 21.9623 11.9196 21.814 11.9251Z">
                                        </path>
                                     </svg>
-                                    Explore Life at T.J.S
+                                    <span data-tjs="inside_subtitle">Explore Life at T.J.S</span>
                                  </span>
-                                            <h2 class="section-title rs-split-text-enable split-in-left is-white">Inside T.J.S Engineering College
+                                            <h2 class="section-title rs-split-text-enable split-in-left is-white" data-tjs="inside_title">Inside T.J.S Engineering College
                                             </h2>
                                         </div>
                                         <div class="rs-faculty-sidebar">
@@ -441,14 +443,14 @@
                                                 </div>
                                                 <div class="rs-admission-cta-content">
                                                     <div class="rs-admission-cta-stat">
-                                                        <span class="rs-admission-cta-number">5000+</span>
-                                                        <span class="rs-admission-cta-label">Students Enrolled</span>
+                                                        <span class="rs-admission-cta-number" data-tjs="stat_number">5000+</span>
+                                                        <span class="rs-admission-cta-label" data-tjs="stat_label">Students Enrolled</span>
                                                     </div>
                                                     <div class="rs-admission-cta-btn">
-                                                        <a class="rs-btn has-icon has-theme-yellow hover-white" href="#contact">
+                                                        <a class="rs-btn has-icon has-theme-yellow hover-white" data-tjs-href="stat_button_link" href="#contact">
                                                             <span class="btn-text-wrap">
-                                                <span class="text-default">Apply Now</span>
-                                                            <span class="text-hover">Apply Now</span>
+                                                <span class="text-default" data-tjs="stat_button_text">Apply Now</span>
+                                                            <span class="text-hover" data-tjs="stat_button_text">Apply Now</span>
                                                             </span>
                                                             
                                                         </a>
@@ -663,7 +665,7 @@
                                                 </path>
                                              </svg>
                                           </span>
-                                                        Departments
+                                                        <span data-tjs="tab1_label">Departments</span>
                                                     </button>
                                                 </li>
                                                 <li class="nav-item" role="presentation">
@@ -683,7 +685,7 @@
                                                 </defs>
                                              </svg>
                                           </span>
-                                                        Programs &amp; Facilities
+                                                        <span data-tjs="tab2_label">Programs &amp; Facilities</span>
                                                     </button>
                                                 </li>
                                                 <li class="nav-item" role="presentation">
@@ -696,7 +698,7 @@
                                                 </path>
                                              </svg>
                                           </span>
-                                                        Achievements
+                                                        <span data-tjs="tab3_label">Achievements</span>
                                                     </button>
                                                 </li>
                                             </ul>
@@ -706,165 +708,171 @@
                                                 <div class="tab-content rs-faculty-tab-anim" id="pills-tabContent">
                                                     <div class="tab-pane fade show active" id="pills-item-one" role="tabpanel" aria-labelledby="pills-item-one-tab" tabindex="0">
                                                         <div class="rs-faculty-item-wrapper">
-                                                            <div class="rs-faculty-item">
+<!-- tjs:repeat tab1_cards -->
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/aids">B.Tech – Artificial Intelligence and Data Science (AI&amp;DS)</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/computer-lab-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/computer-lab-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/aiml">B.E – CSE (Artificial Intelligence and Machine Learning)</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/smart-classroom-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/smart-classroom-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/cse">B.E – Computer Science and Engineering (CSE)</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/library-02.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/library-02.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/it">B.Tech – Information Technology(IT)</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/corridor-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/corridor-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/ece">B.E – Electronics and Communication Engineering (ECE)</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/building-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/building-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/eee">B.E – Electrical and Electronics Engineering (EEE)</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/gate-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/gate-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/mech">B.E – Mechanical Engineering (MECH)</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                        <!-- tjs:end tab1_cards -->
+</div>
                                                     </div>
                                                     <div class="tab-pane fade" id="pills-item-two" role="tabpanel" aria-labelledby="pills-item-two-tab" tabindex="0">
                                                         <div class="rs-faculty-item-wrapper">
-                                                            <div class="rs-faculty-item">
+<!-- tjs:repeat tab2_cards -->
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/aids">Artificial Intelligence &amp; Data Science</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/library-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/library-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/departments/mba">Master of Business Administration</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/smart-classroom-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/smart-classroom-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             <a href="/campus-life/library">Central Library</a>
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/gate-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/gate-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             Computer &amp; Networking Labs
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                        <!-- tjs:end tab2_cards -->
+</div>
                                                     </div>
                                                     <div class="tab-pane fade" id="pills-item-three" role="tabpanel" aria-labelledby="pills-item-three-tab" tabindex="0">
                                                         <div class="rs-faculty-item-wrapper">
-                                                            <div class="rs-faculty-item">
+<!-- tjs:repeat tab3_cards -->
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/building-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/building-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             NAAC 'A' Grade Accredited
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/signboard-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/signboard-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             AICTE Approved, Anna University Affiliated
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/entrance-placements-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/entrance-placements-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             ISO 9001:2015 Certified Institution
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="rs-faculty-item">
+                                                            <div data-tjs-item class="rs-faculty-item">
                                                                 <div class="rs-faculty-thumb">
-                                                                    <img loading="lazy" src="/assets/images/campus/gate-01.jpg" alt="image">
+                                                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/gate-01.jpg" alt="image">
                                                                     <div class="rs-faculty-info">
-                                                                        <h5 class="rs-faculty-title">
+                                                                        <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                             90% Placement Record
                                                                         </h5>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
+                                                        <!-- tjs:end tab3_cards -->
+</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -888,83 +896,85 @@
                                                       </path>
                                                    </svg>
                                                 </span>
-                                                                Departments
+                                                                <span data-tjs="tab1_label">Departments</span>
                                                             </button>
                                                         </h4>
                                                         <div id="collapseFour" class="accordion-collapse collapse show" data-bs-parent="#accordionExampleTwo">
                                                             <div class="accordion-body">
                                                                 <div class="rs-faculty-item-wrapper">
-                                                                    <div class="rs-faculty-item">
+<!-- tjs:repeat tab1_cards -->
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/aids">B.Tech – Artificial Intelligence and Data Science (AI&amp;DS)</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/computer-lab-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/computer-lab-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/aiml">B.E – CSE (Artificial Intelligence and Machine Learning)</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/smart-classroom-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/smart-classroom-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/cse">B.E – Computer Science and Engineering (CSE)</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/library-02.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/library-02.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/it">B.Tech – Information Technology(IT)</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/corridor-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/corridor-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/ece">B.E – Electronics and Communication Engineering (ECE)</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/building-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/building-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/eee">B.E – Electrical and Electronics Engineering (EEE)</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/gate-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/gate-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/mech">B.E – Mechanical Engineering (MECH)</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                </div>
+                                                                <!-- tjs:end tab1_cards -->
+</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -986,53 +996,55 @@
                                                       </defs>
                                                    </svg>
                                                 </span>
-                                                                Programs &amp; Facilities
+                                                                <span data-tjs="tab2_label">Programs &amp; Facilities</span>
                                                             </button>
                                                         </h6>
                                                         <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExampleTwo">
                                                             <div class="accordion-body">
                                                                 <div class="rs-faculty-item-wrapper">
-                                                                    <div class="rs-faculty-item">
+<!-- tjs:repeat tab2_cards -->
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/aids">Artificial Intelligence &amp; Data Science</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/library-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/library-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/departments/mba">Master of Business Administration</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/smart-classroom-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/smart-classroom-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     <a href="/campus-life/library">Central Library</a>
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/gate-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/gate-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     Computer &amp; Networking Labs
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                </div>
+                                                                <!-- tjs:end tab2_cards -->
+</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1047,54 +1059,56 @@
                                                       </path>
                                                    </svg>
                                                 </span>
-                                                                Achievements
+                                                                <span data-tjs="tab3_label">Achievements</span>
                                                             </button>
                                                         </h6>
                                                         <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExampleTwo">
                                                             <div class="accordion-body">
                                                                 <div class="rs-faculty-item-wrapper">
-                                                                    <div class="rs-faculty-item">
+<!-- tjs:repeat tab3_cards -->
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/building-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/building-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     NAAC 'A' Grade Accredited
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/signboard-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/signboard-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     AICTE Approved, Anna University Affiliated
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/entrance-placements-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/entrance-placements-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     Research Innovation, Academic Inquiry &
                                                                                         Global
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="rs-faculty-item">
+                                                                    <div data-tjs-item class="rs-faculty-item">
                                                                         <div class="rs-faculty-thumb">
-                                                                            <img loading="lazy" src="/assets/images/campus/gate-01.jpg" alt="image">
+                                                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/gate-01.jpg" alt="image">
                                                                             <div class="rs-faculty-info">
-                                                                                <h5 class="rs-faculty-title">
+                                                                                <h5 class="rs-faculty-title" data-tjs-link="item.title,item.link">
                                                                                     90% Placement Record
                                                                                 </h5>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                </div>
+                                                                <!-- tjs:end tab3_cards -->
+</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1290,14 +1304,14 @@
                               d="M22.6467 11.9993L24 11.2716L22.6467 10.5222V10.1666C22.6467 10.1666 23.0278 8.23413 20.862 9.24464C20.7517 9.30465 20.6924 9.36542 20.6684 9.42468L11.7367 4.47119L0 11.1884L4.43211 13.2019V12.5485C4.43211 12.5485 8.15079 10.4607 11.9625 10.4607C15.7734 10.4607 19.6092 12.4899 19.6092 12.4899V13.631L22.0563 12.3167V17.6377H21.2416V19.529L22.3248 18.7803L23.5274 19.529V17.637H22.6467V11.9993ZM22.0555 9.83803V10.1944L21.3413 9.79827C21.6017 9.62573 22.0555 9.38642 22.0555 9.83803ZM21.814 11.9251C21.737 11.9279 21.6603 11.9152 21.5883 11.8877C21.5164 11.8602 21.4507 11.8185 21.3952 11.7651C21.3398 11.7117 21.2956 11.6476 21.2655 11.5768C21.2353 11.5059 21.2198 11.4297 21.2197 11.3527C21.2197 11.2757 21.2351 11.1994 21.2652 11.1285C21.2953 11.0576 21.3393 10.9935 21.3947 10.94C21.4501 10.8865 21.5157 10.8447 21.5876 10.8172C21.6595 10.7896 21.7362 10.7768 21.8132 10.7795C21.9615 10.7848 22.102 10.8474 22.2051 10.9542C22.3082 11.0609 22.3659 11.2035 22.366 11.3519C22.3661 11.5003 22.3086 11.643 22.2056 11.7499C22.1027 11.8568 21.9623 11.9196 21.814 11.9251Z">
                            </path>
                         </svg>
-                        Experience Campus Life
+                        <span data-tjs="campus_subtitle">Experience Campus Life</span>
                      </span>
-                            <h2 class="section-title rs-split-text-enable split-in-left has-theme-blue">T.J.S Campus Life Where Learning Meets Living
+                            <h2 class="section-title rs-split-text-enable split-in-left has-theme-blue" data-tjs="campus_title">T.J.S Campus Life Where Learning Meets Living
                             </h2>
                         </div>
                     </div>
                     <div class="col-xl-5 col-lg-5">
-                        <p class="rs-campus-life-sec-desc">
+                        <p class="rs-campus-life-sec-desc" data-tjs="campus_text">
                             From hostels and libraries to sports grounds and student clubs, T.J.S Engineering College offers a well-rounded campus experience alongside academics.
                         </p>
                     </div>
@@ -1307,47 +1321,49 @@
                         <div class="swiper" data-clone-slides="false" data-loop="true" data-speed="1500" data-autoplay="true" data-dots-dynamic="false" data-effect="false" data-delay="2000" data-item="3" data-item-xl="2" data-item-lg="2" data-item-md="2" data-item-sm="1" data-item-xs="1"
                             data-margin="30">
                             <div class="swiper-wrapper">
-                                <div class="swiper-slide">
+<!-- tjs:repeat campus_cards -->
+                                <div data-tjs-item class="swiper-slide">
                                     <div class="rs-campus-life-item">
                                         <div class="rs-campus-life-thumb">
-                                            <img loading="lazy" src="/assets/images/campus/hostel-01.jpg" alt="image">
+                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/hostel-01.jpg" alt="image">
                                             <div class="rs-campus-life-content">
-                                                <h5 class="rs-campus-life-title">Hostel &amp; Campus Grounds</h5>
+                                                <h5 class="rs-campus-life-title" data-tjs="item.title">Hostel &amp; Campus Grounds</h5>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="swiper-slide">
+                                <div data-tjs-item class="swiper-slide">
                                     <div class="rs-campus-life-item">
                                         <div class="rs-campus-life-thumb">
-                                            <img loading="lazy" src="/assets/images/campus/library-02.jpg" alt="image">
+                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/library-02.jpg" alt="image">
                                             <div class="rs-campus-life-content">
-                                                <h5 class="rs-campus-life-title">Labs &amp; Library</h5>
+                                                <h5 class="rs-campus-life-title" data-tjs="item.title">Labs &amp; Library</h5>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="swiper-slide">
+                                <div data-tjs-item class="swiper-slide">
                                     <div class="rs-campus-life-item">
                                         <div class="rs-campus-life-thumb">
-                                            <img loading="lazy" src="/assets/images/sports.jpg" alt="image">
+                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/sports.jpg" alt="image">
                                             <div class="rs-campus-life-content">
-                                                <h5 class="rs-campus-life-title">Sports &amp; Recreation</h5>
+                                                <h5 class="rs-campus-life-title" data-tjs="item.title">Sports &amp; Recreation</h5>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="swiper-slide">
+                                <div data-tjs-item class="swiper-slide">
                                     <div class="rs-campus-life-item">
                                         <div class="rs-campus-life-thumb">
-                                            <img loading="lazy" src="/assets/images/campus/indoor-games-01.jpg" alt="image">
+                                            <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/indoor-games-01.jpg" alt="image">
                                             <div class="rs-campus-life-content">
-                                                <h5 class="rs-campus-life-title">Indoor Games &amp; Student Life</h5>
+                                                <h5 class="rs-campus-life-title" data-tjs="item.title">Indoor Games &amp; Student Life</h5>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            <!-- tjs:end campus_cards -->
+</div>
                         </div>
                     </div>
                 </div>
@@ -1397,8 +1413,10 @@
                                         Application Form
                                     </h5>
                                 </div>
-                                <!-- Note: assets/mailer.php does not exist yet - this form is a front-end placeholder until a backend endpoint is wired up. -->
-                                <form id="contact-form" action="/assets/mailer.php" method="POST">
+                                <!-- Sent by public/assets/js/application-form.js to /api/apply (WordPress → Applications + email). -->
+                                <form id="contact-form" action="/api/apply" method="POST" novalidate>
+                                    <!-- left empty by people; bots fill it -->
+                                    <div style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
                                     <div class="row rs-gutter-24">
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box">
@@ -1425,14 +1443,12 @@
                                             <div class="rs-contact-input-box">
                                                 <div class="rs-contact-input">
                                                     <select id="state" name="state" required>
-                                                        <option value="" selected disabled>Select State *</option>
+                                                        <option value="" selected disabled hidden>Select State *</option>
                                                         <option value="Tamil Nadu">Tamil Nadu</option>
                                                         <option value="Kerala">Kerala</option>
                                                         <option value="Karnataka">Karnataka</option>
                                                         <option value="Andhra Pradesh">Andhra Pradesh</option>
                                                         <option value="Telangana">Telangana</option>
-                                                        <option value="Maharashtra">Maharashtra</option>
-                                                        <option value="Delhi">Delhi</option>
                                                         <option value="Other">Other</option>
                                                     </select>
                                                 </div>
@@ -1441,16 +1457,16 @@
                                         <div class="col-md-6">
                                             <div class="rs-contact-input-box">
                                                 <div class="rs-contact-input">
-                                                    <select id="city" name="city" required>
-                                                        <option value="" selected disabled>Select City *</option>
-                                                        <option value="Chennai">Chennai</option>
-                                                        <option value="Madurai">Madurai</option>
-                                                        <option value="Coimbatore">Coimbatore</option>
-                                                        <option value="Trichy">Trichy</option>
-                                                        <option value="Dindigul">Dindigul</option>
-                                                        <option value="Salem">Salem</option>
-                                                        <option value="Other">Other</option>
+                                                    <select id="city" name="city" required disabled>
+                                                        <option value="" selected disabled hidden>Select State first</option>
                                                     </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6" style="display:none">
+                                            <div class="rs-contact-input-box">
+                                                <div class="rs-contact-input">
+                                                    <input id="city-other" name="city_other" type="text" placeholder="Enter City / Town *">
                                                 </div>
                                             </div>
                                         </div>
@@ -1458,28 +1474,32 @@
                                             <div class="rs-contact-input-box">
                                                 <div class="rs-contact-input">
                                                     <select id="degree" name="degree" required>
-                                                        <option value="" selected disabled>Select Degree *</option>
+                                                        <option value="" selected disabled hidden>Select Degree *</option>
                                                         <option value="Undergraduate (UG)">Undergraduate (UG)</option>
                                                         <option value="Postgraduate (PG)">Postgraduate (PG)</option>
-                                                        <option value="Diploma">Diploma</option>
-                                                        <option value="Lateral Entry">Lateral Entry</option>
                                                     </select>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="col-md-12">
                                             <div class="rs-contact-input-box">
                                                 <div class="rs-contact-input">
                                                     <select id="program" name="program" required>
-                                                        <option value="" selected disabled>Select Program *</option>
-                                                        <option value="B.E. Computer Science and Engineering">B.E. Computer Science and Engineering</option>
-                                                        <option value="B.E. CSE (AI &amp; Machine Learning)">B.E. CSE (AI &amp; Machine Learning)</option>
-                                                        <option value="B.Tech. AI &amp; Data Science">B.Tech. AI &amp; Data Science</option>
-                                                        <option value="B.Tech. Information Technology">B.Tech. Information Technology</option>
-                                                        <option value="B.E. Electronics and Communication Engineering">B.E. Electronics and Communication Engineering</option>
-                                                        <option value="B.E. Electrical and Electronics Engineering">B.E. Electrical and Electronics Engineering</option>
-                                                        <option value="B.E. Mechanical Engineering">B.E. Mechanical Engineering</option>
-                                                        <option value="MBA">MBA</option>
+                                                        <option value="" selected disabled hidden>Select Program *</option>
+                                                        <optgroup label="Undergraduate (UG)">
+                                                            <option>B.E. Computer Science and Engineering</option>
+                                                            <option>B.E. Computer Science and Engineering (AI &amp; ML)</option>
+                                                            <option>B.E. Electronics and Communication Engineering</option>
+                                                            <option>B.E. Electrical and Electronics Engineering</option>
+                                                            <option>B.E. Mechanical Engineering</option>
+                                                            <option>B.Tech. Information Technology</option>
+                                                            <option>B.Tech. Artificial Intelligence and Data Science (AIDS)</option>
+                                                        </optgroup>
+                                                        <optgroup label="Postgraduate (PG)">
+                                                            <option>M.E. Computer Science and Engineering</option>
+                                                            <option>M.E. VLSI &amp; Design</option>
+                                                            <option>MBA – Master of Business Administration</option>
+                                                        </optgroup>
                                                     </select>
                                                 </div>
                                             </div>
@@ -1566,30 +1586,32 @@
                     <div class="col-xl-12">
                         <div class="rs-gallery-wrapper">
                             <div class="rs-gallery-item-wrapper">
-                                <div class="rs-gallery-item">
-                                    <img loading="lazy" src="/assets/images/campus/gate-01.jpg" alt="image">
+<!-- tjs:repeat gallery_images -->
+                                <div data-tjs-item class="rs-gallery-item">
+                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/gate-01.jpg" alt="image">
                                 </div>
-                                <div class="rs-gallery-item">
-                                    <img loading="lazy" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
+                                <div data-tjs-item class="rs-gallery-item">
+                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/computer-lab-02.jpg" alt="image">
                                 </div>
-                                <div class="rs-gallery-item">
-                                    <img loading="lazy" src="/assets/images/campus/library-01.jpg" alt="image">
+                                <div data-tjs-item class="rs-gallery-item">
+                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/library-01.jpg" alt="image">
                                 </div>
-                                <div class="rs-gallery-item">
-                                    <img loading="lazy" src="/assets/images/campus/hostel-01.jpg" alt="image">
+                                <div data-tjs-item class="rs-gallery-item">
+                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/hostel-01.jpg" alt="image">
                                 </div>
-                                <div class="rs-gallery-item">
-                                    <img loading="lazy" src="/assets/images/campus/sports-ground-01.jpg" alt="image">
+                                <div data-tjs-item class="rs-gallery-item">
+                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/sports-ground-01.jpg" alt="image">
                                 </div>
-                                <div class="rs-gallery-item">
-                                    <img loading="lazy" src="/assets/images/campus/corridor-01.jpg" alt="image">
+                                <div data-tjs-item class="rs-gallery-item">
+                                    <img loading="lazy" data-tjs-src="item.image" src="/assets/images/campus/corridor-01.jpg" alt="image">
                                 </div>
-                            </div>
+                            <!-- tjs:end gallery_images -->
+</div>
                             <div class="rs-gallery-btn">
-                                <a class="rs-btn has-icon has-theme-yellow hover-blue" href="/campus-life/gallery">
+                                <a class="rs-btn has-icon has-theme-yellow hover-blue" data-tjs-href="gallery_button_link" href="/campus-life/gallery">
                                     <span class="btn-text-wrap">
-                              <span class="text-default">Discover Campus Life</span>
-                                    <span class="text-hover">Discover Campus Life</span>
+                              <span class="text-default" data-tjs="gallery_button_text">Discover Campus Life</span>
+                                    <span class="text-hover" data-tjs="gallery_button_text">Discover Campus Life</span>
                                     </span>
                                     
                                 </a>
@@ -1603,7 +1625,7 @@
 
         <!-- cta area start -->
         <section id="placements" class="rs-cta-area rs-cta-one">
-            <div class="rs-cta-bg-thumb include-bg" data-background="assets/images/campus/entrance-placements-01.jpg"></div>
+            <div class="rs-cta-bg-thumb include-bg" data-tjs-bg="placement_image" data-background="assets/images/campus/entrance-placements-01.jpg"></div>
             <div class="container">
                 <div class="row">
                     <div class="col-xxl-6 col-xl-7 col-lg-8">
@@ -1618,16 +1640,16 @@
                                  d="M22.6467 11.9993L24 11.2716L22.6467 10.5222V10.1666C22.6467 10.1666 23.0278 8.23413 20.862 9.24464C20.7517 9.30465 20.6924 9.36542 20.6684 9.42468L11.7367 4.47119L0 11.1884L4.43211 13.2019V12.5485C4.43211 12.5485 8.15079 10.4607 11.9625 10.4607C15.7734 10.4607 19.6092 12.4899 19.6092 12.4899V13.631L22.0563 12.3167V17.6377H21.2416V19.529L22.3248 18.7803L23.5274 19.529V17.637H22.6467V11.9993ZM22.0555 9.83803V10.1944L21.3413 9.79827C21.6017 9.62573 22.0555 9.38642 22.0555 9.83803ZM21.814 11.9251C21.737 11.9279 21.6603 11.9152 21.5883 11.8877C21.5164 11.8602 21.4507 11.8185 21.3952 11.7651C21.3398 11.7117 21.2956 11.6476 21.2655 11.5768C21.2353 11.5059 21.2198 11.4297 21.2197 11.3527C21.2197 11.2757 21.2351 11.1994 21.2652 11.1285C21.2953 11.0576 21.3393 10.9935 21.3947 10.94C21.4501 10.8865 21.5157 10.8447 21.5876 10.8172C21.6595 10.7896 21.7362 10.7768 21.8132 10.7795C21.9615 10.7848 22.102 10.8474 22.2051 10.9542C22.3082 11.0609 22.3659 11.2035 22.366 11.3519C22.3661 11.5003 22.3086 11.643 22.2056 11.7499C22.1027 11.8568 21.9623 11.9196 21.814 11.9251Z">
                               </path>
                            </svg>
-                           Placements
+                           <span data-tjs="placement_subtitle">Placements</span>
                         </span>
-                                <h2 class="section-title rs-split-text-enable split-in-left mb-20 is-white">90% Placement Record Across Our Programs</h2>
-                                <p class="section-desc is-white">Strong industry connections and a dedicated Training &amp; Placement Cell help T.J.S students launch successful careers. </p>
+                                <h2 class="section-title rs-split-text-enable split-in-left mb-20 is-white" data-tjs="placement_title">90% Placement Record Across Our Programs</h2>
+                                <p class="section-desc is-white" data-tjs="placement_text">Strong industry connections and a dedicated Training &amp; Placement Cell help T.J.S students launch successful careers. </p>
                             </div>
                             <div class="rs-cta-btn">
-                                <a class="rs-btn has-icon has-theme-yellow hover-white" href="/contact">
+                                <a class="rs-btn has-icon has-theme-yellow hover-white" data-tjs-href="placement_button_link" href="/contact">
                                     <span class="btn-text-wrap">
-                              <span class="text-default">Contact Us</span>
-                                    <span class="text-hover">Contact Us</span>
+                              <span class="text-default" data-tjs="placement_button_text">Contact Us</span>
+                                    <span class="text-hover" data-tjs="placement_button_text">Contact Us</span>
                                     </span>
                                     
                                 </a>

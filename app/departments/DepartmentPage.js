@@ -339,13 +339,6 @@ function Html({ html }) {
 
 export default function DepartmentPage({ dept }) {
   const showConsultancy = !HIDE_CONSULTANCY.includes(dept.slug);
-  const menu = showConsultancy
-    ? MENU
-    : MENU.map((section) =>
-        section.label === "Industry Interface"
-          ? { ...section, children: section.children.filter((c) => c.href !== "#consultancy") }
-          : section
-      );
   const heroImages = photos(dept.hero_images, `${dept.title} at T.J.S Engineering College`);
   const toppers = list(dept.toppers).map((t) => ({ name: t.name, photo: t.photo?.url, role: t.details }));
   const faculty = list(dept.faculty).map((f) => ({
@@ -418,6 +411,54 @@ export default function DepartmentPage({ dept }) {
   }));
   const gallery = photos(dept.gallery, `${dept.title} gallery`);
   const distinguished = list(dept.distinguished_alumni);
+  const consultancy = list(dept.consultancy);
+
+  // Which sections have something to show, in page order. A section without data
+  // is left out of the page and of the menu above it (a menu group with no
+  // sections goes too); it appears by itself once the data is added in WordPress.
+  // Each test matches what the section itself renders.
+  const has = {
+    about: Boolean(dept.about_content),
+    "vision-mission": Boolean(dept.vision || mission.length),
+    hod: Boolean(dept.hod_message || dept.hod_name),
+    magazine: docLinks(dept.magazines).length > 0,
+    faculty: faculty.length > 0,
+    staff: nonTeaching.length > 0,
+    programmes: programmes.length > 0,
+    bos: bosMembers.length > 0 || bosMeta.length > 0,
+    curriculum: docLinks(dept.curriculum_documents).length > 0,
+    mou: mous.length > 0 || Boolean(dept.mou_intro),
+    consultancy:
+      showConsultancy &&
+      (consultancy.some((r) => r.year || r.investigators || r.agency || r.agency_type || r.amount) || docLinks(consultancy).length > 0),
+    "industry-visits": list(dept.industry_visits).length > 0,
+    internships: internships.length > 0,
+    publication: publications.length > 0,
+    patent: patents.length > 0,
+    "books-chapters": books.length > 0,
+    facilities: labs.length > 0,
+    conferences: list(dept.conferences).length > 0,
+    "fdp-workshop": fdpSlides.length > 0,
+    "value-added-course": courses.length > 0,
+    symposium: list(dept.symposiums).length > 0,
+    seminars: list(dept.seminars).length > 0,
+    recruiters: recruiters.length > 0,
+    "placed-students": placed.length > 0,
+    "faculty-achievements": list(dept.faculty_achievements).length > 0,
+    "students-achievements": list(dept.student_achievement_cards).length > 0 || docLinks(dept.student_achievements).length > 0,
+    "co-curricular": list(dept.co_curricular).length > 0,
+    "extra-curricular": list(dept.extra_curricular).length > 0,
+    gallery: gallery.length > 0,
+    alumni: list(dept.alumni_interactions).length > 0,
+    "distinguished-alumni": distinguished.length > 0,
+    entrepreneurship: list(dept.entrepreneurs).length > 0,
+  };
+  // Shaded and plain sections keep alternating over the sections that are shown.
+  const shown = Object.keys(has).filter((id) => has[id]);
+  const sectionClass = (id) => "tjs-dept-section" + (shown.indexOf(id) % 2 === 1 ? " tjs-dept-section-alt" : "");
+  const menu = MENU.map((group) => ({ ...group, children: group.children.filter((c) => has[c.href.slice(1)]) })).filter(
+    (group) => group.children.length
+  );
 
   return (
     <>
@@ -444,390 +485,452 @@ export default function DepartmentPage({ dept }) {
           </div>
         )}
 
-        <section id="about" className="tjs-dept-section">
-          <h2>About us</h2>
-          {dept.about_content ? <Html html={dept.about_content} /> : PENDING}
-        </section>
+        {has["about"] && (
+          <section id="about" className={sectionClass("about")}>
+            <h2>About us</h2>
+            {dept.about_content ? <Html html={dept.about_content} /> : PENDING}
+          </section>
+        )}
 
-        <section id="vision-mission" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Vision and Mission</h2>
-          {dept.vision || mission.length ? (
-            <div className="tjs-dept-grid-2">
-              <div className="tjs-dept-card">
-                <h3>Vision</h3>
-                <p>{dept.vision}</p>
+        {has["vision-mission"] && (
+          <section id="vision-mission" className={sectionClass("vision-mission")}>
+            <h2>Vision and Mission</h2>
+            {dept.vision || mission.length ? (
+              <div className="tjs-dept-grid-2">
+                <div className="tjs-dept-card">
+                  <h3>Vision</h3>
+                  <p>{dept.vision}</p>
+                </div>
+                <div className="tjs-dept-card">
+                  <h3>Mission</h3>
+                  <ul>
+                    {mission.map((m, i) => (
+                      <li key={i}>{m.point}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div className="tjs-dept-card">
-                <h3>Mission</h3>
-                <ul>
-                  {mission.map((m, i) => (
-                    <li key={i}>{m.point}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ) : (
-            PENDING
-          )}
-        </section>
+            ) : (
+              PENDING
+            )}
+          </section>
+        )}
 
-        <section id="hod" className="tjs-dept-section">
-          <h2>HOD&apos;s Desk</h2>
-          {dept.hod_message || dept.hod_name ? (
-            <div className="tjs-dept-hod">
-              <div className="tjs-dept-hod-photo">
-                {dept.hod_photo?.url && <img loading="lazy" src={dept.hod_photo.url} alt={dept.hod_photo.alt || `${dept.hod_name}, Head of Department`} />}
+        {has["hod"] && (
+          <section id="hod" className={sectionClass("hod")}>
+            <h2>HOD&apos;s Desk</h2>
+            {dept.hod_message || dept.hod_name ? (
+              <div className="tjs-dept-hod">
+                <div className="tjs-dept-hod-photo">
+                  {dept.hod_photo?.url && <img loading="lazy" src={dept.hod_photo.url} alt={dept.hod_photo.alt || `${dept.hod_name}, Head of Department`} />}
+                </div>
+                <div className="tjs-dept-hod-message">
+                  {dept.hod_message_title && <h3>{dept.hod_message_title}</h3>}
+                  {dept.hod_message && <Html html={dept.hod_message} />}
+                  {dept.hod_quote && <p className="tjs-dept-hod-quote">&ldquo;{stripQuotes(dept.hod_quote)}&rdquo;</p>}
+                  {(dept.hod_name || dept.hod_position || dept.hod_designation) && (
+                    <p className="tjs-dept-hod-sign">
+                      {[dept.hod_name, dept.hod_position, dept.hod_designation].filter(Boolean).map((line, i) => (
+                        <Fragment key={i}>
+                          {i > 0 && <br />}
+                          {line}
+                        </Fragment>
+                      ))}
+                    </p>
+                  )}
+                </div>
               </div>
-              <div className="tjs-dept-hod-message">
-                {dept.hod_message_title && <h3>{dept.hod_message_title}</h3>}
-                {dept.hod_message && <Html html={dept.hod_message} />}
-                {dept.hod_quote && <p className="tjs-dept-hod-quote">&ldquo;{stripQuotes(dept.hod_quote)}&rdquo;</p>}
-                {(dept.hod_name || dept.hod_position || dept.hod_designation) && (
-                  <p className="tjs-dept-hod-sign">
-                    {[dept.hod_name, dept.hod_position, dept.hod_designation].filter(Boolean).map((line, i) => (
-                      <Fragment key={i}>
+            ) : (
+              PENDING
+            )}
+          </section>
+        )}
+
+        {has["magazine"] && (
+          <section id="magazine" className={sectionClass("magazine")}>
+            <h2>Magazine</h2>
+            <LinkList items={docLinks(dept.magazines)} />
+          </section>
+        )}
+
+        {has["faculty"] && (
+          <section id="faculty" className={sectionClass("faculty")}>
+            <h2>Faculty</h2>
+            {faculty.length ? <PeopleCarousel items={faculty} className="tjs-people-carousel-faculty" /> : PENDING}
+          </section>
+        )}
+
+        {has["staff"] && (
+          <section id="staff" className={sectionClass("staff")}>
+            <h2>Non-Teaching</h2>
+            {nonTeaching.length ? (
+              <div className="tjs-dept-people-grid">
+                {nonTeaching.map((s, i) => (
+                  <div className="tjs-dept-people-card" key={s.name + i}>
+                    <div className="tjs-dept-people-photo">
+                      {s.photo?.url ? <img loading="lazy" src={s.photo.url} alt={s.photo.alt || s.name} /> : <span>Photo</span>}
+                    </div>
+                    <h4>{s.name}</h4>
+                    <p className="tjs-dept-people-role">{s.designation}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              PENDING
+            )}
+          </section>
+        )}
+
+        {has["programmes"] && (
+          <section id="programmes" className={sectionClass("programmes")}>
+            <h2>Programme Offered</h2>
+            {programmes.length ? <ProgrammeTabs programmes={programmes} /> : PENDING}
+          </section>
+        )}
+
+        {has["bos"] && (
+          <section id="bos" className={sectionClass("bos")}>
+            <h2>BOS</h2>
+            {bosMembers.length || bosMeta.length ? (
+              <>
+                <h3>Board of Studies Composition</h3>
+                {bosMeta.length > 0 && (
+                  <p>
+                    {bosMeta.map(([label, value], i) => (
+                      <span key={label}>
                         {i > 0 && <br />}
-                        {line}
-                      </Fragment>
+                        <strong>{label}:</strong> {value}
+                      </span>
                     ))}
                   </p>
                 )}
-              </div>
-            </div>
-          ) : (
-            PENDING
-          )}
-        </section>
-
-        <section id="magazine" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Magazine</h2>
-          <LinkList items={docLinks(dept.magazines)} />
-        </section>
-
-        <section id="faculty" className="tjs-dept-section">
-          <h2>Faculty</h2>
-          {faculty.length ? <PeopleCarousel items={faculty} className="tjs-people-carousel-faculty" /> : PENDING}
-        </section>
-
-        <section id="staff" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Non-Teaching</h2>
-          {nonTeaching.length ? (
-            <div className="tjs-dept-people-grid">
-              {nonTeaching.map((s, i) => (
-                <div className="tjs-dept-people-card" key={s.name + i}>
-                  <div className="tjs-dept-people-photo">
-                    {s.photo?.url ? <img loading="lazy" src={s.photo.url} alt={s.photo.alt || s.name} /> : <span>Photo</span>}
+                {bosMembers.length > 0 && (
+                  <div className="tjs-dept-table-wrap">
+                    <table className="tjs-dept-table">
+                      <thead>
+                        <tr>
+                          <th>Position in Board of Studies</th>
+                          <th>Name of the Members</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {bosMembers.map((group, g) =>
+                          group.members.map((m, i) => (
+                            <tr key={`${g}-${i}`}>
+                              {i === 0 && <td rowSpan={group.members.length}>{group.position}</td>}
+                              <td>
+                                <strong>{m.name}</strong>
+                                {m.details && (
+                                  <>
+                                    <br />
+                                    {m.details}
+                                  </>
+                                )}
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
                   </div>
-                  <h4>{s.name}</h4>
-                  <p className="tjs-dept-people-role">{s.designation}</p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            PENDING
-          )}
-        </section>
+                )}
+              </>
+            ) : (
+              PENDING
+            )}
+          </section>
+        )}
 
-        <section id="programmes" className="tjs-dept-section">
-          <h2>Programme Offered</h2>
-          {programmes.length ? <ProgrammeTabs programmes={programmes} /> : PENDING}
-        </section>
+        {has["curriculum"] && (
+          <section id="curriculum" className={sectionClass("curriculum")}>
+            <h2>Regulation &amp; Curriculum</h2>
+            <LinkList items={docLinks(dept.curriculum_documents)} />
+          </section>
+        )}
 
-        <section id="bos" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>BOS</h2>
-          {bosMembers.length || bosMeta.length ? (
-            <>
-              <h3>Board of Studies Composition</h3>
-              {bosMeta.length > 0 && (
-                <p>
-                  {bosMeta.map(([label, value], i) => (
-                    <span key={label}>
-                      {i > 0 && <br />}
-                      <strong>{label}:</strong> {value}
-                    </span>
-                  ))}
-                </p>
-              )}
-              {bosMembers.length > 0 && (
-                <div className="tjs-dept-table-wrap">
-                  <table className="tjs-dept-table">
-                    <thead>
-                      <tr>
-                        <th>Position in Board of Studies</th>
-                        <th>Name of the Members</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {bosMembers.map((group, g) =>
-                        group.members.map((m, i) => (
-                          <tr key={`${g}-${i}`}>
-                            {i === 0 && <td rowSpan={group.members.length}>{group.position}</td>}
-                            <td>
-                              <strong>{m.name}</strong>
-                              {m.details && (
-                                <>
-                                  <br />
-                                  {m.details}
-                                </>
-                              )}
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </>
-          ) : (
-            PENDING
-          )}
-        </section>
+        {has["mou"] && (
+          <section id="mou" className={sectionClass("mou")}>
+            <h2>MOU&apos;s</h2>
+            {dept.mou_intro && <Html html={dept.mou_intro} />}
+            {mous.length ? <MouTabsViewer items={mous} /> : !dept.mou_intro && PENDING}
+          </section>
+        )}
 
-        <section id="curriculum" className="tjs-dept-section">
-          <h2>Regulation &amp; Curriculum</h2>
-          <LinkList items={docLinks(dept.curriculum_documents)} />
-        </section>
-
-        <section id="mou" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>MOU&apos;s</h2>
-          {dept.mou_intro && <Html html={dept.mou_intro} />}
-          {mous.length ? <MouTabsViewer items={mous} /> : !dept.mou_intro && PENDING}
-        </section>
-
-        {showConsultancy && (
-          <section id="consultancy" className="tjs-dept-section">
+        {has["consultancy"] && (
+          <section id="consultancy" className={sectionClass("consultancy")}>
             <h2>Area of Consultancy</h2>
             <Consultancy rows={dept.consultancy} />
           </section>
         )}
 
-        <section id="industry-visits" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Industry Visits</h2>
-          <YearList rows={dept.industry_visits} title="Industry Visits" />
-        </section>
+        {has["industry-visits"] && (
+          <section id="industry-visits" className={sectionClass("industry-visits")}>
+            <h2>Industry Visits</h2>
+            <YearList rows={dept.industry_visits} title="Industry Visits" />
+          </section>
+        )}
 
-        <section id="internships" className="tjs-dept-section">
-          <h2>Internship</h2>
-          {internships.length ? (
-            <>
+        {has["internships"] && (
+          <section id="internships" className={sectionClass("internships")}>
+            <h2>Internship</h2>
+            {internships.length ? (
+              <>
+                <div className="tjs-dept-table-wrap">
+                  <table className="tjs-dept-table">
+                    <thead>
+                      <tr>
+                        <th>Organisation</th>
+                        <th>Duration</th>
+                        <th>Students</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {internships.map((row, i) => (
+                        <tr key={row.organisation + i}>
+                          <td>{row.organisation}</td>
+                          <td>{dateRange(row.start_date, row.end_date) || row.duration}</td>
+                          <td className="tjs-dept-intern-students">{row.students}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {internships
+                  .filter((row) => list(row.photos).length)
+                  .map((row, i) => (
+                    <div className="tjs-dept-intern-photos" key={row.organisation + i}>
+                      <h4 className="tjs-dept-intern-org">{row.organisation}</h4>
+                      <div className="tjs-dept-event-imgs">
+                        {photos(row.photos, row.organisation).map((img) => (
+                          <ZoomableImage key={img.src} src={img.src} alt={img.alt} />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+              </>
+            ) : (
+              PENDING
+            )}
+          </section>
+        )}
+
+        {has["publication"] && (
+          <section id="publication" className={sectionClass("publication")}>
+            <h2>Publication</h2>
+            {publications.length ? <PublicationYearTabs publications={publications} /> : PENDING}
+          </section>
+        )}
+
+        {has["patent"] && (
+          <section id="patent" className={sectionClass("patent")}>
+            <h2>Patent</h2>
+            {patents.length ? <PatentYearTabs groups={patentGroups} hasStatus={patentHasStatus} /> : PENDING}
+          </section>
+        )}
+
+        {has["books-chapters"] && (
+          <section id="books-chapters" className={sectionClass("books-chapters")}>
+            <h2>Books &amp; Chapters</h2>
+            {books.length ? <BookYearTabs groups={bookGroups} /> : PENDING}
+          </section>
+        )}
+
+        {has["facilities"] && (
+          <section id="facilities" className={sectionClass("facilities")}>
+            <h2>Department Laboratories</h2>
+            {labs.length ? <LabAccordion items={labs} /> : PENDING}
+          </section>
+        )}
+
+        {has["conferences"] && (
+          <section id="conferences" className={sectionClass("conferences")}>
+            <h2>Conference</h2>
+            <Slider rows={dept.conferences} category="Conference" />
+          </section>
+        )}
+
+        {has["fdp-workshop"] && (
+          <section id="fdp-workshop" className={sectionClass("fdp-workshop")}>
+            <h2>Guest Lecturer, FDP &amp; Workshop</h2>
+            {fdpSlides.length ? <EventSlider items={fdpSlides} /> : PENDING}
+          </section>
+        )}
+
+        {has["value-added-course"] && (
+          <section id="value-added-course" className={sectionClass("value-added-course")}>
+            <h2>Value Added Course</h2>
+            {courses.length
+              ? courses.map((c, i) => {
+                  const details = [
+                    ["Organized By", c.organised_by],
+                    ["In Association With", c.association],
+                    ["Participants", c.participants],
+                    ["Date", dateRange(c.start_date, c.end_date)],
+                    ["Time", c.timing],
+                  ].filter(([, value]) => value);
+                  const trainers = lines(c.trainers);
+                  const images = photos(c.photos, c.title);
+                  return (
+                    <div className="tjs-dept-media-row tjs-vac-row" key={c.title + i}>
+                      <div className="tjs-dept-media-row-text">
+                        <h3>{c.title}</h3>
+                        {paragraphs(c.description).map((p, j) => (
+                          <p key={j}>{p}</p>
+                        ))}
+
+                        {(details.length > 0 || trainers.length > 0) && (
+                          <div className="tjs-dept-card">
+                            <h3>Course Details</h3>
+                            <ul>
+                              {details.map(([label, value]) => (
+                                <li key={label}>
+                                  <strong>{label}:</strong> {value}
+                                </li>
+                              ))}
+                              {trainers.length > 0 && (
+                                <li>
+                                  <strong>Speakers/Trainers:</strong>
+                                  <ul className="tjs-dept-person-list">
+                                    {trainers.map((t) => (
+                                      <li key={t}>{t}</li>
+                                    ))}
+                                  </ul>
+                                </li>
+                              )}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+
+                      {images.length > 0 && (
+                        <div className="tjs-dept-media-row-img">
+                          <DeptPhotoSlider images={images} />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              : PENDING}
+          </section>
+        )}
+
+        {has["symposium"] && (
+          <section id="symposium" className={sectionClass("symposium")}>
+            <h2>Symposium</h2>
+            <YearList rows={dept.symposiums} title="Symposium" />
+          </section>
+        )}
+
+        {has["seminars"] && (
+          <section id="seminars" className={sectionClass("seminars")}>
+            <h2>Seminars &amp; Activities</h2>
+            <YearList rows={dept.seminars} title="Seminars & Activities" />
+          </section>
+        )}
+
+        {has["recruiters"] && (
+          <section id="recruiters" className={sectionClass("recruiters")}>
+            <h2>Major Recruiters</h2>
+            {recruiters.length ? (
+              <div className="tjs-dept-photo-grid">
+                {recruiters.map((r, i) => (
+                  <img loading="lazy" key={r.name + i} src={r.logo.url} alt={r.name} title={r.name} className="tjs-dept-logo-real" />
+                ))}
+              </div>
+            ) : (
+              PENDING
+            )}
+          </section>
+        )}
+
+        {has["placed-students"] && (
+          <section id="placed-students" className={sectionClass("placed-students")}>
+            <h2>Placed Students</h2>
+            {placed.length ? <PeopleCarousel items={placed} /> : PENDING}
+          </section>
+        )}
+
+        {has["faculty-achievements"] && (
+          <section id="faculty-achievements" className={sectionClass("faculty-achievements")}>
+            <h2>Faculty Achievements</h2>
+            <Slider rows={dept.faculty_achievements} category="Faculty Achievement" />
+          </section>
+        )}
+
+        {has["students-achievements"] && (
+          <section id="students-achievements" className={sectionClass("students-achievements")}>
+            <h2>Students Achievements</h2>
+            <StudentAchievements cards={dept.student_achievement_cards} documents={dept.student_achievements} />
+          </section>
+        )}
+
+        {has["co-curricular"] && (
+          <section id="co-curricular" className={sectionClass("co-curricular")}>
+            <h2>Co-Curricular</h2>
+            <Slider rows={dept.co_curricular} category="Co-Curricular" />
+          </section>
+        )}
+
+        {has["extra-curricular"] && (
+          <section id="extra-curricular" className={sectionClass("extra-curricular")}>
+            <h2>Extra-Curricular</h2>
+            <Slider rows={dept.extra_curricular} category="Extra-Curricular" />
+          </section>
+        )}
+
+        {has["gallery"] && (
+          <section id="gallery" className={sectionClass("gallery")}>
+            <h2>Gallery</h2>
+            {gallery.length ? (
+              <ZoomableGrid photos={gallery.map((img) => ({ url: img.src, alt: img.alt }))} fallbackAlt={dept.title} />
+            ) : (
+              PENDING
+            )}
+          </section>
+        )}
+
+        {has["alumni"] && (
+          <section id="alumni" className={sectionClass("alumni")}>
+            <h2>Alumni Interactions</h2>
+            <YearList rows={dept.alumni_interactions} title="Alumni Interactions" />
+          </section>
+        )}
+
+        {has["distinguished-alumni"] && (
+          <section id="distinguished-alumni" className={sectionClass("distinguished-alumni")}>
+            <h2>Distinguished Alumni</h2>
+            {distinguished.length ? (
               <div className="tjs-dept-table-wrap">
                 <table className="tjs-dept-table">
                   <thead>
                     <tr>
-                      <th>Organisation</th>
-                      <th>Duration</th>
-                      <th>Students</th>
+                      <th>Alumni Name</th>
+                      <th>Designation</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {internships.map((row, i) => (
-                      <tr key={row.organisation + i}>
-                        <td>{row.organisation}</td>
-                        <td>{dateRange(row.start_date, row.end_date) || row.duration}</td>
-                        <td className="tjs-dept-intern-students">{row.students}</td>
+                    {distinguished.map((a, i) => (
+                      <tr key={a.name + i}>
+                        <td>{a.batch ? `${a.name} (${a.batch})` : a.name}</td>
+                        <td>{a.designation}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
+            ) : (
+              PENDING
+            )}
+          </section>
+        )}
 
-              {internships
-                .filter((row) => list(row.photos).length)
-                .map((row, i) => (
-                  <div className="tjs-dept-intern-photos" key={row.organisation + i}>
-                    <h4 className="tjs-dept-intern-org">{row.organisation}</h4>
-                    <div className="tjs-dept-event-imgs">
-                      {photos(row.photos, row.organisation).map((img) => (
-                        <ZoomableImage key={img.src} src={img.src} alt={img.alt} />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-            </>
-          ) : (
-            PENDING
-          )}
-        </section>
-
-        <section id="publication" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Publication</h2>
-          {publications.length ? <PublicationYearTabs publications={publications} /> : PENDING}
-        </section>
-
-        <section id="patent" className="tjs-dept-section">
-          <h2>Patent</h2>
-          {patents.length ? <PatentYearTabs groups={patentGroups} hasStatus={patentHasStatus} /> : PENDING}
-        </section>
-
-        <section id="books-chapters" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Books &amp; Chapters</h2>
-          {books.length ? <BookYearTabs groups={bookGroups} /> : PENDING}
-        </section>
-
-        <section id="facilities" className="tjs-dept-section">
-          <h2>Department Laboratories</h2>
-          {labs.length ? <LabAccordion items={labs} /> : PENDING}
-        </section>
-
-        <section id="conferences" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Conference</h2>
-          <Slider rows={dept.conferences} category="Conference" />
-        </section>
-
-        <section id="fdp-workshop" className="tjs-dept-section">
-          <h2>Guest Lecturer, FDP &amp; Workshop</h2>
-          {fdpSlides.length ? <EventSlider items={fdpSlides} /> : PENDING}
-        </section>
-
-        <section id="value-added-course" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Value Added Course</h2>
-          {courses.length
-            ? courses.map((c, i) => {
-                const details = [
-                  ["Organized By", c.organised_by],
-                  ["In Association With", c.association],
-                  ["Participants", c.participants],
-                  ["Date", dateRange(c.start_date, c.end_date)],
-                  ["Time", c.timing],
-                ].filter(([, value]) => value);
-                const trainers = lines(c.trainers);
-                const images = photos(c.photos, c.title);
-                return (
-                  <div className="tjs-dept-media-row tjs-vac-row" key={c.title + i}>
-                    <div className="tjs-dept-media-row-text">
-                      <h3>{c.title}</h3>
-                      {paragraphs(c.description).map((p, j) => (
-                        <p key={j}>{p}</p>
-                      ))}
-
-                      {(details.length > 0 || trainers.length > 0) && (
-                        <div className="tjs-dept-card">
-                          <h3>Course Details</h3>
-                          <ul>
-                            {details.map(([label, value]) => (
-                              <li key={label}>
-                                <strong>{label}:</strong> {value}
-                              </li>
-                            ))}
-                            {trainers.length > 0 && (
-                              <li>
-                                <strong>Speakers/Trainers:</strong>
-                                <ul className="tjs-dept-person-list">
-                                  {trainers.map((t) => (
-                                    <li key={t}>{t}</li>
-                                  ))}
-                                </ul>
-                              </li>
-                            )}
-                          </ul>
-                        </div>
-                      )}
-                    </div>
-
-                    {images.length > 0 && (
-                      <div className="tjs-dept-media-row-img">
-                        <DeptPhotoSlider images={images} />
-                      </div>
-                    )}
-                  </div>
-                );
-              })
-            : PENDING}
-        </section>
-
-        <section id="symposium" className="tjs-dept-section">
-          <h2>Symposium</h2>
-          <YearList rows={dept.symposiums} title="Symposium" />
-        </section>
-
-        <section id="seminars" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Seminars &amp; Activities</h2>
-          <YearList rows={dept.seminars} title="Seminars & Activities" />
-        </section>
-
-        <section id="recruiters" className="tjs-dept-section">
-          <h2>Major Recruiters</h2>
-          {recruiters.length ? (
-            <div className="tjs-dept-photo-grid">
-              {recruiters.map((r, i) => (
-                <img loading="lazy" key={r.name + i} src={r.logo.url} alt={r.name} title={r.name} className="tjs-dept-logo-real" />
-              ))}
-            </div>
-          ) : (
-            PENDING
-          )}
-        </section>
-
-        <section id="placed-students" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Placed Students</h2>
-          {placed.length ? <PeopleCarousel items={placed} /> : PENDING}
-        </section>
-
-        <section id="faculty-achievements" className="tjs-dept-section">
-          <h2>Faculty Achievements</h2>
-          <Slider rows={dept.faculty_achievements} category="Faculty Achievement" />
-        </section>
-
-        <section id="students-achievements" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Students Achievements</h2>
-          <StudentAchievements cards={dept.student_achievement_cards} documents={dept.student_achievements} />
-        </section>
-
-        <section id="co-curricular" className="tjs-dept-section">
-          <h2>Co-Curricular</h2>
-          <Slider rows={dept.co_curricular} category="Co-Curricular" />
-        </section>
-
-        <section id="extra-curricular" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Extra-Curricular</h2>
-          <Slider rows={dept.extra_curricular} category="Extra-Curricular" />
-        </section>
-
-        <section id="gallery" className="tjs-dept-section">
-          <h2>Gallery</h2>
-          {gallery.length ? (
-            <ZoomableGrid photos={gallery.map((img) => ({ url: img.src, alt: img.alt }))} fallbackAlt={dept.title} />
-          ) : (
-            PENDING
-          )}
-        </section>
-
-        <section id="alumni" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Alumni Interactions</h2>
-          <YearList rows={dept.alumni_interactions} title="Alumni Interactions" />
-        </section>
-
-        <section id="distinguished-alumni" className="tjs-dept-section">
-          <h2>Distinguished Alumni</h2>
-          {distinguished.length ? (
-            <div className="tjs-dept-table-wrap">
-              <table className="tjs-dept-table">
-                <thead>
-                  <tr>
-                    <th>Alumni Name</th>
-                    <th>Designation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {distinguished.map((a, i) => (
-                    <tr key={a.name + i}>
-                      <td>{a.batch ? `${a.name} (${a.batch})` : a.name}</td>
-                      <td>{a.designation}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            PENDING
-          )}
-        </section>
-
-        <section id="entrepreneurship" className="tjs-dept-section tjs-dept-section-alt">
-          <h2>Entrepreneurship</h2>
-          <Slider rows={dept.entrepreneurs} category="Entrepreneurship" />
-        </section>
+        {has["entrepreneurship"] && (
+          <section id="entrepreneurship" className={sectionClass("entrepreneurship")}>
+            <h2>Entrepreneurship</h2>
+            <Slider rows={dept.entrepreneurs} category="Entrepreneurship" />
+          </section>
+        )}
       </div>
     </>
   );

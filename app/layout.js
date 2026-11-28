@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import Script from "next/script";
+import { disableLinks, emptyPages } from "@/lib/menuLinks";
 
 export const metadata = {
   title: "T.J.S Engineering College – Building The Future O  n A Foundation of Excellence",
@@ -27,9 +28,12 @@ function readContent(file) {
   return fs.readFileSync(path.join(process.cwd(), "content", file), "utf8");
 }
 
-export default function RootLayout({ children }) {
-  const headerHtml = readContent("header.html");
-  const footerHtml = readContent("footer.html");
+export default async function RootLayout({ children }) {
+  // Menu items whose page has no content in WordPress yet stay, without a link
+  // (lib/menuLinks.js); they link again once the content is added.
+  const empty = await emptyPages();
+  const headerHtml = disableLinks(readContent("header.html"), empty);
+  const footerHtml = disableLinks(readContent("footer.html"), empty);
   const widgetsHtml = readContent("site-widgets.html");
   const chatbotJs = readContent("chatbot-inline.js");
 
@@ -48,7 +52,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/assets/css/vendor/remixicon.css" />
         <link rel="stylesheet" href="/assets/css/main.css?=30" />
         {/* Consolidated page-specific overrides (was an inline <style> block in the original file) */}
-        <link rel="stylesheet" href="/assets/css/tjs-custom-styles.css?=235" />
+        <link rel="stylesheet" href="/assets/css/tjs-custom-styles.css?=247" />
       </head>
       <body className="rs-smoother-yes">
         <div dangerouslySetInnerHTML={{ __html: headerHtml }} />
@@ -68,15 +72,14 @@ export default function RootLayout({ children }) {
         <Script src="/assets/js/plugins/swiper.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/wow.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/vendor/magnific-popup.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/vendor/ajax-form.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/lenis.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/gsap.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/plugins/rs-anim-int.js" strategy="afterInteractive" />
+        <Script src="/assets/js/plugins/rs-anim-int.js?=2" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/rs-scroll-trigger.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/rs-splitText.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/jquery.appear.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/vendor/odometer.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/main.js?=5" strategy="afterInteractive" />
+        <Script src="/assets/js/main.js?=6" strategy="afterInteractive" />
 
         <Script
           id="tjs-chatbot-inline"

@@ -50,17 +50,17 @@
         contact: {
             label: "Contact Details",
             keywords: ["contact", "phone", "call", "email", "address", "location", "reach", "number"],
-            reply: "You can reach us at 044-27967602 or admission@tjsec.in, or leave your details in our enquiry form and we'll call you back.",
+            reply: "You can reach us at 044-27967602 or admission@tjsec.ac.in, or leave your details in our enquiry form and we'll call you back.",
             actions: [
                 { text: "Call Now", href: "tel:+914427967602" },
-                { text: "Email Us", href: "mailto:admission@tjsec.in" }
+                { text: "Email Us", href: "mailto:admission@tjsec.ac.in" }
             ]
         }
     };
 
     var TOPIC_ORDER = ["apply", "about", "admission", "courses", "placements", "campus", "scholarship", "contact"];
 
-    var FALLBACK = "I'm still learning! For a quick, exact answer please call 044-27967602 or email admission@tjsec.in — or pick a topic below.";
+    var FALLBACK = "I'm still learning! For a quick, exact answer please call 044-27967602 or email admission@tjsec.ac.in — or pick a topic below.";
 
     function findTopicByKeyword(text) {
         var lower = text.toLowerCase();

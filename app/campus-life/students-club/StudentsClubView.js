@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import ClubActivities from "./ClubActivities";
 
 const OFFICE_EXT = /\.(docx?|pptx?|xlsx?)$/i;
 
@@ -92,7 +93,7 @@ function YearAccordion({ docs }) {
   );
 }
 
-// clubs: [{ name, title, description, documents: [{ title, url, year }] }]
+// clubs: [{ name, title, description, activities (see ClubActivities), documents: [{ title, url, year }] }]
 export default function StudentsClubView({ pageTitle, clubs }) {
   const [active, setActive] = useState(0);
   const club = clubs[active];
@@ -136,11 +137,16 @@ export default function StudentsClubView({ pageTitle, clubs }) {
                   <div className="tjs-dept-richtext" dangerouslySetInnerHTML={{ __html: club.description }} />
                 )}
 
+                {/* key: switching club starts again at that club's newest year */}
+                {club.activities.length > 0 && <ClubActivities key={"a" + active} activities={club.activities} />}
+
                 {club.documents.length ? (
-                  // key: switching club re-opens that club's newest year
-                  <YearAccordion key={active} docs={club.documents} />
+                  <>
+                    {club.activities.length > 0 && <h4 className="tjs-club-docs-title">Documents</h4>}
+                    <YearAccordion key={active} docs={club.documents} />
+                  </>
                 ) : (
-                  !club.description && <p className="tjs-dept-pending">Documents will be added soon.</p>
+                  !club.description && !club.activities.length && <p className="tjs-dept-pending">Documents will be added soon.</p>
                 )}
               </div>
             </div>

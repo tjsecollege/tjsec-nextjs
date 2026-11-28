@@ -39,6 +39,19 @@ function tjs_students_club_fields() {
             tjs_text('name', 'Club name (sidebar tab)', ['required' => 1, 'placeholder' => 'e.g. Cultural Club', 'wrapper' => ['width' => '40']]),
             tjs_text('title', 'Heading (optional)', ['placeholder' => 'e.g. Cultural Club – Events & Activities', 'instructions' => 'Leave empty to use the club name.', 'wrapper' => ['width' => '60']]),
             tjs_editor('description', 'About the club (optional)'),
+            tjs_repeater('activities', 'Activities – content & photos (optional)', '+ Add Activity', [
+                tjs_text('title', 'Title', array_merge(tjs_half(), ['required' => 1, 'placeholder' => 'e.g. Onam Celebration'])),
+                tjs_date('date', 'Date', array_merge(tjs_half(), ['instructions' => 'Decides the academic-year tab (June–May) on the website.'])),
+                tjs_textarea('description', 'Content (optional)', ['instructions' => 'Leave an empty line between paragraphs.']),
+                tjs_gallery('photos', 'Photos (optional)'),
+                tjs_repeater('videos', 'Videos (optional)', '+ Add Video', [
+                    tjs_file('file', 'Video (MP4)', ['required' => 1, 'mime_types' => 'mp4, webm', 'instructions' => 'Short clips work best (a few MB, like WhatsApp videos).']),
+                ], ['layout' => 'table']),
+                tjs_file('document', 'Document (optional)', [
+                    'mime_types' => 'doc, docx, pdf, ppt, pptx, xls, xlsx',
+                    'instructions' => 'e.g. the event report — shown as a View / Download button.',
+                ]),
+            ], ['collapsed' => 'title', 'instructions' => 'Each activity shows its photos (and videos) with the content, grouped by academic year, newest first. Use any mix: only photos, only content, or both.']),
             tjs_repeater('documents', 'Documents', '+ Add Document', [
                 tjs_text('title', 'Document name', ['required' => 1, 'placeholder' => 'e.g. Onam Celebration 28.08.2026', 'wrapper' => ['width' => '35']]),
                 tjs_select('year', 'Academic year', tjs_academic_years(), [
@@ -86,7 +99,7 @@ add_action('rest_api_init', function () {
             },
         ],
         [
-            // Admins only: set the academic year on existing documents,
+            // Admins only: replace the clubs ({ "clubs": [...] }), or set the academic year on existing documents,
             // { "set_years": [{ "club": 0, "doc": 2, "year": "2025-26" }] }.
             // Everything else is re-saved from its raw stored values.
             'methods' => 'POST',
@@ -95,6 +108,11 @@ add_action('rest_api_init', function () {
             },
             'callback' => function (WP_REST_Request $request) {
                 $body = (array) $request->get_json_params();
+                // { "clubs": [...] } replaces the whole list (content imports), like the other pages.
+                if (array_key_exists('clubs', $body)) {
+                    update_field('field_tjssc_clubs', $body['clubs'], TJS_STUDENTS_CLUB_ID);
+                    return ['saved' => true];
+                }
                 $raw = get_field('clubs', TJS_STUDENTS_CLUB_ID, false) ?: [];
                 $docs_key = 'field_tjssc_clubs_documents';
                 $year_key = 'field_tjssc_clubs_documents_year';

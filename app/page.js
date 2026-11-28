@@ -4,6 +4,7 @@ import Script from "next/script";
 import HomeTestimonials from "./components/HomeTestimonials";
 import { getAlumni, getEvents, getHome, getPlacements, getPosts } from "@/lib/wordpress";
 import { DEFAULT_VENUE, formatDate, formatEventDate } from "@/lib/events";
+import { fillSlots } from "@/lib/htmlSlots";
 
 // Home page's own section markup (banner, about, courses, etc.) — kept
 // verbatim as one HTML fragment for the same reason as the rest of the
@@ -80,17 +81,20 @@ function eventCardHtml(event, i, upcoming) {
 </div>`;
 }
 
-// Two copies of the list keep the scroll seamless; longer lists scroll for longer
-// so the speed stays about the same.
+// Each upcoming event in the bar: its title (opens it on the Events page) and its
+// date. Two copies of the list keep the scroll seamless; longer lists scroll for
+// longer so the speed stays about the same.
 function tickerHtml(events) {
   const items = (hidden) =>
     events
       .map((e) => {
-        const label = `${e.title} (${formatEventDate(e.startDate, e.endDate) || "Date will be announced later"})`;
-        return `<li><a href="/events#${e.id}"${hidden ? ' tabindex="-1"' : ""}>${escapeHtml(label)}</a></li>`;
+        const tab = hidden ? ' tabindex="-1"' : "";
+        const page = `/events#${e.id}`;
+        const date = formatEventDate(e.startDate, e.endDate) || "Date will be announced";
+        return `<li><a class="rs-ticker-title" href="${page}"${tab}>${escapeHtml(e.title)}</a><span class="rs-ticker-date"><i class="ri-calendar-line"></i>${escapeHtml(date)}</span></li>`;
       })
       .join("");
-  const style = `animation-duration:${Math.max(18, events.length * 14)}s`;
+  const style = `animation-duration:${Math.max(22, events.length * 18)}s`;
   return `<ul class="rs-events-ticker-list" style="${style}">${items(false)}</ul>
 <ul class="rs-events-ticker-list" aria-hidden="true" style="${style}">${items(true)}</ul>`;
 }
@@ -136,12 +140,16 @@ function noticeHtml(template, notice) {
   );
 }
 
-async function withNotices(html) {
-  const { notices } = await getHome();
+// WordPress → Home Page: the Notice box, plus the About, Inside T.J.S, Campus Life,
+// photo strip and Placements banner text/photos/cards (data-tjs markers, lib/htmlSlots.js).
+async function withHomeContent(html) {
+  const { notices, slots } = await getHome();
   const match = html.match(NOTICES);
-  if (!match || !notices.length) return html;
-  const template = match[1].match(/<div class="rs-notice-item">[\s\S]*?(?=<div class="rs-notice-item">|$)/)[0].trimEnd();
-  return html.replace(NOTICES, () => notices.map((n) => noticeHtml(template, n)).join("\n"));
+  if (match && notices.length) {
+    const template = match[1].match(/<div class="rs-notice-item">[\s\S]*?(?=<div class="rs-notice-item">|$)/)[0].trimEnd();
+    html = html.replace(NOTICES, () => notices.map((n) => noticeHtml(template, n)).join("\n"));
+  }
+  return fillSlots(html, slots);
 }
 
 // "Read Our Latest News": the 4 newest posts from WordPress → Posts (the /blog page).
@@ -184,7 +192,7 @@ async function alumniTestimonials() {
 }
 
 export default async function Home() {
-  const mainHtml = await withNotices(await withPosts(await withEvents(readContent("home-main.html").replace(RECRUITERS_SLOT, await recruitersGrid()))));
+  const mainHtml = await withHomeContent(await withPosts(await withEvents(readContent("home-main.html").replace(RECRUITERS_SLOT, await recruitersGrid()))));
   const youtubeJs = readContent("youtube-caption.js");
   const testimonials = await alumniTestimonials();
   const match = testimonials.length ? mainHtml.match(TESTIMONIALS_SECTION) : null;
@@ -206,6 +214,8 @@ export default async function Home() {
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: youtubeJs }}
       />
+      {/* Application Form: city lists, checks and sending (see app/api/apply/route.js) */}
+      <Script src="/assets/js/application-form.js?=2" strategy="afterInteractive" />
     </>
   );
 }

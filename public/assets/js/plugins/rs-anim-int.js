@@ -78,7 +78,8 @@
                 element.anim = gsap.to(splitElement.chars, {
                     scrollTrigger: {
                         trigger: element,
-                        toggleActions: "restart pause resume reverse",
+                        // Animate in once; never reverse (scrolling back up used to hide the heading).
+                        toggleActions: "play none none none",
                         start: "top 90%"
                     },
                     x: "0",
