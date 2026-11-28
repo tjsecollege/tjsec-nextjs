@@ -79,7 +79,7 @@ export default async function RootLayout({ children }) {
         <Script src="/assets/js/plugins/rs-splitText.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/plugins/jquery.appear.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/vendor/odometer.min.js" strategy="afterInteractive" />
-        <Script src="/assets/js/main.js?=6" strategy="afterInteractive" />
+        <Script src="/assets/js/main.js?=8" strategy="afterInteractive" />
 
         <Script
           id="tjs-chatbot-inline"

@@ -733,4 +733,37 @@
 
     // Contact form: handled by /assets/js/application-form.js (home page Application Form).
 
+    // "Admissions Open 2027-2028" button and the "Admissions" links (every page): go to the
+    // home page's Application Form section (#contact). On the home page they scroll there;
+    // from other pages they open /#contact, which settles on the form while the page fills in.
+    function goToAdmissions(smooth) {
+        var target = document.getElementById("contact");
+        if (!target) return false;
+        var y = target.getBoundingClientRect().top + window.scrollY - 20;
+        if (window.tjsLenis) window.tjsLenis.scrollTo(y, smooth ? { duration: 1.2 } : { immediate: true, force: true });
+        else window.scrollTo({ top: y, behavior: smooth ? "smooth" : "auto" });
+        return true;
+    }
+    $(document).on("click", 'a[href="/#contact"]', function (e) {
+        if (window.location.pathname !== "/" || !document.getElementById("contact")) return; // other pages: normal link
+        e.preventDefault();
+        $(".offcanvas-area").removeClass("info-open"); // close the mobile menu if it is open
+        $(".offcanvas-overlay").removeClass("overlay-open");
+        history.replaceState(null, "", "/#contact");
+        goToAdmissions(true);
+    });
+    if (window.location.pathname === "/" && window.location.hash === "#contact") {
+        // Photos, fonts and the banner video keep moving the form down for a few seconds
+        // (and delay the page's "load" event), so place it a few times — unless the visitor
+        // starts scrolling first.
+        var moved = false;
+        ["wheel", "touchstart", "keydown"].forEach(function (ev) {
+            window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true });
+        });
+        [100, 600, 1500, 3000].forEach(function (ms) {
+            setTimeout(function () { if (!moved) goToAdmissions(false); }, ms);
+        });
+        $(window).on("load", function () { if (!moved) goToAdmissions(false); });
+    }
+
 })(jQuery);
