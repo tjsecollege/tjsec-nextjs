@@ -2186,3 +2186,16 @@ a.tjs-coe-quicklink:hover { color: var(--rs-theme-blue); }
 .tjs-media-thumb img, .tjs-media-thumb video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .tjs-media-zoom-video { width: min(92vw, 1200px); height: auto; max-height: 88vh; border-radius: 6px; background: #000; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); cursor: default; }
 .tjs-media-counter { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); color: rgba(255, 255, 255, 0.85); font-size: 14px; font-weight: 600; letter-spacing: 0.5px; }
+
+/* TNEA counselling code badge (top bar + mobile side menu): navy label + orange code, with a soft shine */
+.tjs-tnea-badge { position: relative; display: inline-flex; align-items: stretch; border-radius: 6px; overflow: hidden; line-height: 1; white-space: nowrap; box-shadow: 0 2px 8px rgba(44, 51, 112, 0.22); cursor: default; }
+.tjs-tnea-label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--rs-theme-blue); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px; }
+.tjs-tnea-label i { font-size: 14px; color: var(--rs-theme-yellow); }
+.tjs-tnea-code { display: inline-flex; align-items: center; padding: 6px 11px; background: var(--rs-theme-yellow); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 1.5px; }
+.tjs-tnea-badge::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent); transform: skewX(-20deg); animation: tjs-tnea-shine 4s ease-in-out infinite; pointer-events: none; }
+@keyframes tjs-tnea-shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .tjs-tnea-badge::after { animation: none; display: none; } }
+.offcanvas-mobile-extras .tjs-tnea-badge { display: flex; width: fit-content; margin-top: 16px; }
+.offcanvas-mobile-extras .tjs-tnea-label { font-size: 13px; padding: 8px 12px; }
+.offcanvas-mobile-extras .tjs-tnea-code { font-size: 16px; padding: 8px 14px; }
+.offcanvas-mobile-extras .tjs-tnea-badge + .offcanvas-mobile-code { margin-top: 12px; }
