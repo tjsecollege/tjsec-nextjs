@@ -48,7 +48,7 @@ function tjs_events_fields() {
                 'instructions' => 'The scrolling bar at the bottom of the home page. Shown only while the event is upcoming.',
             ])),
             tjs_image('image', 'Cover photo', ['instructions' => 'Shown on the event card. Landscape photos look best. When empty, the first event photo is used.']),
-            tjs_textarea('description', 'About the event (optional)', ['instructions' => 'Leave an empty line between paragraphs.']),
+            tjs_editor('description', 'About the event (optional)', ['media_upload' => 0, 'instructions' => 'Bold, lists, links and headings show on the website as formatted here. Add photos below under Event photos.']),
             tjs_f('url', 'register_link', 'Registration link (optional)', array_merge(tjs_half(), ['placeholder' => 'https://…', 'instructions' => 'Shows a “Register” button while the event is upcoming.'])),
             tjs_file('document', 'Brochure / Report (optional)', array_merge(tjs_half(), ['mime_types' => 'pdf', 'instructions' => 'PDF — e.g. the brochure before the event, the report after it.'])),
             tjs_gallery('photos', 'Event photos (optional)', ['instructions' => 'Add photos after the event. Click "Add to gallery" to upload or pick photos; drag photos to change their order.']),
@@ -90,6 +90,20 @@ add_action('rest_api_init', function () {
                 $out = [];
                 foreach (tjs_events_field_names() as $name) {
                     $out[$name] = get_field($name, TJS_EVENTS_ID);
+                }
+                // The description is edited as formatted text: description_html carries it as
+                // HTML; description stays plain text (paragraphs as blank lines) for readers
+                // that expect text.
+                if (is_array($out['events'])) {
+                    foreach ($out['events'] as &$event) {
+                        $html = (string) ($event['description'] ?? '');
+                        $event['description_html'] = $html;
+                        $text = preg_replace('#<br\s*/?>#i', "\n", $html);
+                        $text = preg_replace('#</(p|div|h[1-6]|li|ul|ol)>#i', "\n\n", $text);
+                        $text = html_entity_decode(wp_strip_all_tags($text), ENT_QUOTES, 'UTF-8');
+                        $event['description'] = trim(preg_replace("/\n{3,}/", "\n\n", preg_replace("/[ \t]+\n/", "\n", $text)));
+                    }
+                    unset($event);
                 }
                 return $out;
             },

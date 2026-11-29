@@ -1,7 +1,9 @@
 import fs from "fs";
 import path from "path";
 import Script from "next/script";
+import { Fragment } from "react";
 import HomeTestimonials from "./components/HomeTestimonials";
+import VideoTestimonials from "./components/VideoTestimonials";
 import { getAlumni, getEvents, getHome, getPlacements, getPosts } from "@/lib/wordpress";
 import { DEFAULT_VENUE, formatDate, formatEventDate } from "@/lib/events";
 import { fillSlots } from "@/lib/htmlSlots";
@@ -195,18 +197,21 @@ export default async function Home() {
   const mainHtml = await withHomeContent(await withPosts(await withEvents(readContent("home-main.html").replace(RECRUITERS_SLOT, await recruitersGrid()))));
   const youtubeJs = readContent("youtube-caption.js");
   const testimonials = await alumniTestimonials();
-  const match = testimonials.length ? mainHtml.match(TESTIMONIALS_SECTION) : null;
+  const { videoTestimonials } = await getHome();
+
+  // React parts go where home-main.html has a <!-- tjs:component:<name> --> marker; the
+  // alumni testimonials replace the template's static testimonial section when there are any.
+  const html = testimonials.length ? mainHtml.replace(TESTIMONIALS_SECTION, "<!-- tjs:component:testimonials -->") : mainHtml;
+  const components = {
+    testimonials: <HomeTestimonials items={testimonials} />,
+    "video-testimonials": <VideoTestimonials {...videoTestimonials} />,
+  };
+  const pieces = html.split(/<!-- tjs:component:([\w-]+)[^>]*-->/);
 
   return (
     <>
-      {match ? (
-        <>
-          <div dangerouslySetInnerHTML={{ __html: mainHtml.slice(0, match.index) }} />
-          <HomeTestimonials items={testimonials} />
-          <div dangerouslySetInnerHTML={{ __html: mainHtml.slice(match.index + match[0].length) }} />
-        </>
-      ) : (
-        <div dangerouslySetInnerHTML={{ __html: mainHtml }} />
+      {pieces.map((piece, i) =>
+        i % 2 ? <Fragment key={i}>{components[piece] || null}</Fragment> : <div key={i} dangerouslySetInnerHTML={{ __html: piece }} />
       )}
 
       <Script

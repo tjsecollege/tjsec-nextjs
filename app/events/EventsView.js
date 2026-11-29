@@ -24,6 +24,7 @@ function modalItem(event, upcoming) {
     date: formatEventDate(event.startDate, event.endDate) || "Date to be announced",
     imgs,
     desc: event.description,
+    html: event.descriptionHtml,
     facts,
     actions,
   };

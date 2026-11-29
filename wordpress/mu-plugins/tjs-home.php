@@ -89,6 +89,17 @@ function tjs_home_fields() {
         tjs_text('tab3_label', 'Tab 3 name', ['placeholder' => 'Achievements']),
         tjs_home_cards('tab3_cards', 'Tab 3 cards'),
 
+        tjs_tab('Video Testimonials'),
+        tjs_heading('Student Video Testimonials', 'Sliding video cards below the numbers (4.5K Students Placed…). Visitors see the thumbnail photo; the video only loads and plays in a popup when they click it, so videos do not slow the page down.<br><strong>Video:</strong> MP4, up to 25 MB — best around 1–2 minutes at 720p (videos shared on WhatsApp are usually fine). <strong>Thumbnail:</strong> a photo of the student; without one, the first frame is shown. The section is hidden while there are no videos.'),
+        tjs_text('video_subtitle', 'Small heading', array_merge(tjs_half(), ['placeholder' => 'Student Testimonials'])),
+        tjs_text('video_title', 'Title', array_merge(tjs_half(), ['placeholder' => 'Hear It From Our Students'])),
+        tjs_repeater('video_testimonials', 'Videos', '+ Add Video', [
+            tjs_text('name', 'Student name', ['required' => 1, 'placeholder' => 'e.g. Priya S']),
+            tjs_text('details', 'Details (optional)', ['placeholder' => 'e.g. B.E. CSE, 2024 batch']),
+            tjs_file('video', 'Video (MP4)', ['required' => 1, 'mime_types' => 'mp4, webm', 'max_size' => 25, 'instructions' => 'MP4, up to 25 MB (about 1–2 minutes at 720p).']),
+            tjs_image('poster', 'Thumbnail photo', ['instructions' => 'Recommended: shown on the card before the video plays.']),
+        ], ['layout' => 'row', 'collapsed' => 'name']),
+
         tjs_tab('Campus Life'),
         tjs_heading('Campus Life', 'The “T.J.S Campus Life Where Learning Meets Living” block with the sliding photo cards. ' . $keep),
         tjs_text('campus_subtitle', 'Small heading', array_merge(tjs_half(), ['placeholder' => 'Experience Campus Life'])),

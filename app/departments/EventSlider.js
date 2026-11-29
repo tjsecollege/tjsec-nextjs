@@ -27,8 +27,8 @@ function SimpleCard({ img, date, title, desc, onClick }) {
   );
 }
 
-// Popup with a photo carousel, title and description. Also used by the Events page,
-// which adds item.facts ([{ icon, text }] under the title) and item.actions
+// Popup with a photo carousel, title and description. Also used by the Events page
+// (item.html: formatted description), which adds item.facts ([{ icon, text }] under the title) and item.actions
 // ([{ label, href, icon }] buttons under the description).
 export function EventModal({ item, onClose }) {
   const [imgIndex, setImgIndex] = useState(0);
@@ -173,12 +173,17 @@ export function EventModal({ item, onClose }) {
               ))}
             </ul>
           )}
-          {(item.desc || "")
-            .split("\n\n")
-            .filter((para) => para.trim())
-            .map((para, i) => (
-              <p className="tjs-modal-desc" key={i}>{para}</p>
-            ))}
+          {item.html ? (
+            // formatted text from the WordPress editor (Events page)
+            <div className="tjs-modal-richtext" dangerouslySetInnerHTML={{ __html: item.html }} />
+          ) : (
+            (item.desc || "")
+              .split("\n\n")
+              .filter((para) => para.trim())
+              .map((para, i) => (
+                <p className="tjs-modal-desc" key={i}>{para}</p>
+              ))
+          )}
           {item.actions?.length > 0 && (
             <div className="tjs-modal-actions">
               {item.actions.map((a) => (
