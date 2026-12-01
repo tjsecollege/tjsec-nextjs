@@ -52,7 +52,7 @@ export default async function RootLayout({ children }) {
         <link rel="stylesheet" href="/assets/css/vendor/remixicon.css" />
         <link rel="stylesheet" href="/assets/css/main.css?=30" />
         {/* Consolidated page-specific overrides (was an inline <style> block in the original file) */}
-        <link rel="stylesheet" href="/assets/css/tjs-custom-styles.css?=250" />
+        <link rel="stylesheet" href="/assets/css/tjs-custom-styles.css?=251" />
       </head>
       <body className="rs-smoother-yes">
         <div dangerouslySetInnerHTML={{ __html: headerHtml }} />

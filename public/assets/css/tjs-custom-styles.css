@@ -105,10 +105,12 @@ width: 510px;
 }
 
 /* ---- fixed home button ---- */
+/* 20px from the bottom; 60px on the home page, where the Upcoming Events bar runs
+   along the bottom on computers (the bar is hidden on phones). */
 .tjs-fixed-home-btn {
     position: fixed;
     bottom: 20px;
-    inset-inline-start: 20px;
+    inset-inline-start: 15px;
     z-index: 998;
     width: 48px;
     height: 48px;
@@ -123,6 +125,8 @@ width: 510px;
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 .tjs-fixed-home-btn:hover { background: var(--rs-theme-yellow); color: #fff; transform: translateY(-3px); }
+body:has(.rs-events-ticker) .tjs-fixed-home-btn { bottom: 60px; }
+@media (max-width: 767px) { body:has(.rs-events-ticker) .tjs-fixed-home-btn { bottom: 20px; } }
 
 /* ---- chatbot.css ---- */
 .tjs-chatbot { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: var(--rs-ff-body); }

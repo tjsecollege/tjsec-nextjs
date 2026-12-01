@@ -1,73 +1,135 @@
 (function () {
     "use strict";
 
+    // What Tara knows: the same facts as the website (Home, Programmes Offered, Placements,
+    // Campus Life pages, Contact). Links to site pages open in the same tab; /#contact is
+    // the home page Application Form.
+    var WHATSAPP = "https://wa.me/918508353535?text=Hi%2C%20I%20would%20like%20to%20know%20about%20admissions%20at%20T.J.S%20Engineering%20College.";
+    var FORM = { text: "Open Application Form", href: "/#contact" };
+    var CALL = { text: "Call 044-27967602", href: "tel:+914427967602" };
+    var CHAT = { text: "WhatsApp Us", href: WHATSAPP };
+
     var TOPICS = {
         apply: {
             label: "Apply Now",
-            keywords: ["apply", "admission form", "join", "enroll", "enrol", "register"],
-            reply: "Admissions 2026 are open! Just share your Name, Phone & Email in our quick enquiry form (Admission Code: 1241) and our team will call you with eligibility & fee details.",
-            actions: [
-                { text: "Open Application Form", href: "#contact" },
-                { text: "Call 044-27967602", href: "tel:+914427967602" }
-            ]
-        },
-        about: {
-            label: "About College",
-            keywords: ["about", "college", "history", "naac", "accredit", "established", "founded"],
-            reply: "T.J.S Engineering College was established in 2009 by the T.J.Sivananda Mudaliar Educational Trust. We're an autonomous, NAAC 'A' Grade & ISO 9001:2015 certified institution, AICTE approved and affiliated to Anna University — home to 5,000+ students and 87+ faculty.",
-            actions: [{ text: "More About Us", href: "#about" }]
+            keywords: ["apply", "application", "admission form", "join", "enroll", "enrol", "register", "seat"],
+            reply: "Admissions 2027-2028 are open! Fill our quick Application Form with your name, mobile, email and preferred programme — our admission team will call you with eligibility and fee details. For B.E./B.Tech counselling, our TNEA Code is 1241.",
+            actions: [FORM, CHAT, CALL]
         },
         admission: {
             label: "Admission Process",
-            keywords: ["admission process", "eligibility", "how to apply", "procedure", "cutoff", "tancet", "counselling"],
-            reply: "The process is simple: fill the enquiry form with your basic details and preferred course, and our admission counsellors will guide you through eligibility, documents and fees.",
-            actions: [{ text: "Fill Enquiry Form", href: "#contact" }]
+            keywords: ["admission process", "eligibility", "eligible", "how to apply", "procedure", "cutoff", "cut off", "tnea", "tancet", "counselling", "counseling", "code", "documents", "lateral"],
+            reply: "B.E./B.Tech: choose T.J.S Engineering College in TNEA counselling using our TNEA Code 1241. For all UG and PG programmes you can also fill our Application Form — our admission counsellors will guide you on eligibility, documents and fees.",
+            actions: [FORM, { text: "Programmes Offered", href: "/programmes-offered" }]
         },
         courses: {
             label: "Courses Offered",
-            keywords: ["course", "courses", "department", "program", "programme", "branch", "cse", "ece", "eee", "mechanical", "mba", "ai", "data science", "b.e", "b.tech", "fee", "fees"],
-            reply: "We offer B.E. Computer Science Engineering, B.Tech Artificial Intelligence & Data Science, B.E. Electronics & Communication, B.E. Electrical & Electronics, B.E. Mechanical Engineering, and MBA. Share the course you're interested in and we'll send fee details.",
-            actions: [{ text: "Explore Programs", href: "#academics" }]
+            keywords: ["course", "courses", "department", "departments", "program", "programs", "programme", "programmes", "branch", "branches", "degree", "b.e", "b.tech", "ug", "pg", "engineering"],
+            reply: "UG (B.E./B.Tech): Computer Science and Engineering, CSE (AI & ML), Electronics and Communication Engineering, Electrical and Electronics Engineering, Mechanical Engineering, Information Technology, and Artificial Intelligence and Data Science. PG: M.E. Computer Science and Engineering, M.E. VLSI & Design, and MBA. Ask me about any of them!",
+            actions: [{ text: "Programmes Offered", href: "/programmes-offered" }, FORM]
         },
         placements: {
             label: "Placements",
-            keywords: ["placement", "placements", "job", "jobs", "company", "companies", "package", "salary", "career"],
-            reply: "T.J.S has a strong 90% placement record, backed by industry connections and a dedicated Training & Placement Cell that prepares students for successful careers.",
-            actions: [{ text: "See Placements", href: "#placements" }]
+            keywords: ["placement", "placements", "placed", "job", "jobs", "company", "companies", "recruiter", "recruiters", "package", "salary", "career", "internship"],
+            reply: "T.J.S has a 90% placement record, with 4.5K+ students placed. Our Training & Placement Cell (Career Development Centre) works with recruiters such as TCS, Cognizant, Hexaware, Wipro Infrastructure Engineering, Ashok Leyland, Michelin, Movate and AVASOFT.",
+            actions: [{ text: "See Placements", href: "/placements" }]
+        },
+        hostel: {
+            label: "Hostel",
+            keywords: ["hostel", "hostels", "room", "rooms", "stay", "accommodation", "mess", "warden"],
+            reply: "We have separate hostels for boys and girls with Wi-Fi, a hygienic mess, 24-hour drinking water, hot water, washing machines, power backup, CCTV, 24-hour security, separate wardens, a study hall, games and a TV room, plus medical and first-aid support.",
+            actions: [{ text: "Student Hostel", href: "/campus-life/student-hostel" }]
+        },
+        transport: {
+            label: "Transport",
+            keywords: ["transport", "bus", "buses", "route", "routes", "van", "travel", "pickup", "pick up"],
+            reply: "College buses run on 19 routes, including Thiruvallur, Avadi, Redhills, Periyapalayam, Thirumangalam, Thiruvotriyur, Manali, Ennore, Pulicat, Uthukottai and Sathyavedu. Route numbers and driver contacts are on the Transport page.",
+            actions: [{ text: "Bus Routes", href: "/campus-life/transport" }]
         },
         campus: {
             label: "Campus Life",
-            keywords: ["campus", "hostel", "life", "library", "sports", "club", "facilities", "food", "mess"],
-            reply: "From hostels and libraries to sports grounds and student clubs, T.J.S offers a well-rounded campus experience alongside academics.",
-            actions: [{ text: "Explore Campus Life", href: "#campus-life" }]
+            keywords: ["campus", "life", "library", "books", "sports", "games", "club", "clubs", "nss", "canteen", "food", "medical", "wellness", "facilities", "facility", "gallery"],
+            reply: "Campus life at T.J.S includes a library with 18,000+ books and NPTEL access, sports and fitness facilities, student clubs (Cultural, NSS, YRC, EDC), a canteen, an on-campus Medical Centre and a Wellness Centre, alongside our hostels and college buses.",
+            actions: [{ text: "Library", href: "/campus-life/library" }, { text: "Sports & Fitness", href: "/campus-life/sports-fitness" }, { text: "Gallery", href: "/campus-life/gallery" }]
+        },
+        events: {
+            label: "Events",
+            keywords: ["event", "events", "symposium", "hackathon", "fest", "workshop", "seminar", "fdp", "conference", "news", "blog"],
+            reply: "See what's coming up and what's happened on campus — symposiums, hackathons, workshops and more — on our Events page, and the latest updates on Blog & News.",
+            actions: [{ text: "Upcoming Events", href: "/events" }, { text: "Blog & News", href: "/blog" }]
         },
         scholarship: {
             label: "Scholarships",
-            keywords: ["scholarship", "scholarships", "waiver", "discount", "financial aid", "concession"],
-            reply: "Merit-based scholarships are available for eligible students. Share your academic scores with our admission team and we'll let you know what you qualify for.",
-            actions: [{ text: "Talk to Admissions", href: "tel:+914427967602" }]
+            keywords: ["scholarship", "scholarships", "waiver", "financial aid", "financial help", "concession", "nsp"],
+            reply: "Eligible students can apply for government scholarships through the National Scholarship Portal (for example post-matric scholarships). Our Scholarship page lists the schemes with guidelines, and our admission team can help you with the process.",
+            actions: [{ text: "Scholarship Schemes", href: "/campus-life/scholarship" }, CALL]
+        },
+        fees: {
+            label: "Fees",
+            keywords: ["fee", "fees", "cost", "tuition", "payment", "pay"],
+            reply: "Fees depend on the programme and admission quota. Call or WhatsApp our admission team and they'll share the exact fee details for the course you're interested in.",
+            actions: [CHAT, CALL, FORM]
         },
         contact: {
             label: "Contact Details",
-            keywords: ["contact", "phone", "call", "email", "address", "location", "reach", "number"],
-            reply: "You can reach us at 044-27967602 or admission@tjsec.ac.in, or leave your details in our enquiry form and we'll call you back.",
-            actions: [
-                { text: "Call Now", href: "tel:+914427967602" },
-                { text: "Email Us", href: "mailto:admission@tjsec.ac.in" }
-            ]
+            keywords: ["contact", "phone", "call", "email", "mail", "address", "location", "where", "reach", "number", "whatsapp", "map", "directions"],
+            reply: "Call 044-27967602 / 604 / 605, WhatsApp +91 85083 53535 or email admission@tjsec.ac.in. Address: T.J.S Nagar, Peruvoyal, Kavarapettai, Near Redhills, Gummidipoondi Taluk, Thiruvallur Dist – 601206.",
+            actions: [CALL, CHAT, { text: "Email Us", href: "mailto:admission@tjsec.ac.in" }, { text: "Locate Us", href: "https://www.google.com/maps/search/?api=1&query=T.J.S+Engineering+College+Peruvoyal+Kavarapettai+Gummidipoondi" }]
+        },
+        about: {
+            label: "About College",
+            keywords: ["about", "college", "history", "naac", "accredit", "accreditation", "established", "founded", "autonomous", "aicte", "anna university", "affiliated", "nirf", "ranking", "rank", "iso"],
+            reply: "T.J.S Engineering College was established in 2009 by the T.J.Sivananda Mudaliar Educational Trust. We're an autonomous institution affiliated to Anna University and approved by AICTE, with NAAC 'A' Grade and ISO 9001:2015 certification — 5,000+ students, 87+ faculty and 10+ programmes, about 30 km from Chennai.",
+            actions: [{ text: "About T.J.S", href: "/about" }, { text: "Approval & Affiliation", href: "/about/approval-affiliation" }]
         }
     };
 
-    var TOPIC_ORDER = ["apply", "about", "admission", "courses", "placements", "campus", "scholarship", "contact"];
+    // Quick-reply buttons, in order (Campus Life and Fees are reached by typing).
+    var TOPIC_ORDER = ["apply", "courses", "admission", "placements", "hostel", "transport", "events", "scholarship", "contact", "about"];
+    // Order used when matching typed questions: specific topics before broad ones.
+    var MATCH_ORDER = ["fees", "scholarship", "hostel", "transport", "events", "placements", "admission", "apply", "contact", "campus", "courses", "about"];
 
-    var FALLBACK = "I'm still learning! For a quick, exact answer please call 044-27967602 or email admission@tjsec.ac.in — or pick a topic below.";
+    // Typed questions that name a programme get that department's page.
+    var DEPARTMENTS = [
+        { re: /\bm\.?\s?e\.?\b.*\b(cse|computer)|\bpg\b.*\bcse\b/, name: "M.E. Computer Science and Engineering", href: "/departments/me-cse" },
+        { re: /\bvlsi\b/, name: "M.E. VLSI & Design", href: "/departments/me-vlsi" },
+        { re: /\bmba\b|business administration/, name: "MBA – Master of Business Administration", href: "/departments/mba" },
+        { re: /\baiml\b|\bai\s?(&|and)?\s?ml\b|machine learning/, name: "B.E. Computer Science and Engineering (AI & ML)", href: "/departments/aiml" },
+        { re: /\baids\b|\bai\s?(&|and)?\s?ds\b|data science/, name: "B.Tech. Artificial Intelligence and Data Science", href: "/departments/aids" },
+        { re: /\bcse\b|computer science/, name: "B.E. Computer Science and Engineering", href: "/departments/cse" },
+        { re: /\bece\b|electronics and communication|electronics & communication/, name: "B.E. Electronics and Communication Engineering", href: "/departments/ece" },
+        { re: /\beee\b|electrical/, name: "B.E. Electrical and Electronics Engineering", href: "/departments/eee" },
+        { re: /\bmech\b|mechanical/, name: "B.E. Mechanical Engineering", href: "/departments/mech" },
+        // "IT" only in capitals (so "is it…" does not match), or spelt out
+        { re: /information technology/, caps: /\bIT\b/, name: "B.Tech. Information Technology", href: "/departments/it" }
+    ];
+
+    var FALLBACK = "I'm still learning! For an exact answer please call 044-27967602, WhatsApp +91 85083 53535 or email admission@tjsec.ac.in — or pick a topic below.";
+
+    function hasWord(text, keyword) {
+        var escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return new RegExp("(^|[^a-z0-9])" + escaped + "($|[^a-z0-9])").test(text);
+    }
 
     function findTopicByKeyword(text) {
         var lower = text.toLowerCase();
-        for (var i = 0; i < TOPIC_ORDER.length; i++) {
-            var topic = TOPICS[TOPIC_ORDER[i]];
+        if (/^\s*(hi+|hello+|hey+|hai|vanakkam|good (morning|afternoon|evening))\b/.test(lower)) {
+            return { reply: "Hello! 😊 I can help with admissions, courses, placements, hostel, transport, scholarships and events. What would you like to know?" };
+        }
+        for (var d = 0; d < DEPARTMENTS.length; d++) {
+            if (DEPARTMENTS[d].re.test(lower) || (DEPARTMENTS[d].caps && DEPARTMENTS[d].caps.test(text))) {
+                var dept = DEPARTMENTS[d];
+                return {
+                    reply: dept.name + " is offered at T.J.S Engineering College. The department page has its labs, faculty, achievements and placement details — and our admission team can share eligibility and fees." +
+                        (/^B\./.test(dept.name) ? " For B.E./B.Tech counselling, our TNEA Code is 1241." : ""),
+                    actions: [{ text: "View Department", href: dept.href }, FORM]
+                };
+            }
+        }
+        for (var i = 0; i < MATCH_ORDER.length; i++) {
+            var topic = TOPICS[MATCH_ORDER[i]];
             for (var j = 0; j < topic.keywords.length; j++) {
-                if (lower.indexOf(topic.keywords[j]) !== -1) {
+                if (hasWord(lower, topic.keywords[j])) {
                     return topic;
                 }
             }
@@ -111,13 +173,13 @@
                     var a = document.createElement("a");
                     a.href = action.href;
                     a.textContent = action.text;
-                    if (action.href.charAt(0) === "#") {
-                        a.addEventListener("click", function () {
-                            closePanel();
-                        });
-                    } else {
-                        a.target = "_blank";
+                    if (/^https?:/.test(action.href)) {
+                        a.target = "_blank"; // WhatsApp, maps
                         a.rel = "noopener";
+                    } else if (action.href.charAt(0) === "/" || action.href.charAt(0) === "#") {
+                        a.addEventListener("click", function () {
+                            closePanel(); // site page (or the home Application Form)
+                        });
                     }
                     wrap.appendChild(a);
                 });
@@ -195,7 +257,7 @@
         function startConversation() {
             body.innerHTML = "";
             addBotMessage("Hello! I'm Tara — your Admission Assistant at T.J.S Engineering College 👋");
-            addBotMessage("Admissions 2026 Open! NAAC 'A' Grade | AICTE Approved | 90% Placements. How can I help you today?");
+            addBotMessage("Admissions 2027-2028 Open! TNEA Code 1241 | NAAC 'A' Grade | AICTE Approved | 90% Placements. How can I help you today?");
             renderQuickReplies();
         }
 
