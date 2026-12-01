@@ -40,8 +40,8 @@
             <a href="/assets/pdf/RatingCertificate_2023-24.pdf" target="_blank" rel="noopener" class="rs-header-badge"><img src="/assets/images/mhrd_logo.jpg" alt="MHRD Innovation Cell"></a>
             <a href="/assets/images/159th_rank.jpeg" target="_blank" rel="noopener" class="rs-header-badge"><img src="/assets/images/159_college_rank.jpg" alt="159th College Ranking 2026"></a>
         </div>
-        <form class="rs-header-search-box" role="search" onsubmit="return false;">
-            <input type="text" placeholder="Search">
+        <form class="rs-header-search-box" role="search" action="/search" data-tjs-search>
+            <input type="search" name="q" placeholder="Search" aria-label="Search the website" autocomplete="off">
             <button type="submit" aria-label="Search"><i class="ri-search-line"></i></button>
         </form>
         <span class="rs-header-badge"><img src="/assets/images/hcl_tech.jpg" alt="Centre of Excellence – HCLTech"></span>
@@ -438,6 +438,10 @@
                          the nav already show these — see .offcanvas-mobile-extras
                          in tjs-custom-styles.css). -->
                     <div class="offcanvas-mobile-extras mb-30">
+                        <form class="rs-header-search-box tjs-mobile-search" role="search" action="/search" data-tjs-search>
+                            <input type="search" name="q" placeholder="Search the website" aria-label="Search the website" autocomplete="off">
+                            <button type="submit" aria-label="Search"><i class="ri-search-line"></i></button>
+                        </form>
                         <ul class="offcanvas-mobile-links">
                             <li><a href="https://tjsec.org/stafflogin/login.php?done=/stafflogin/" target="_blank" rel="noopener">Faculty</a></li>
                             <li><a href="#">Careers</a></li>

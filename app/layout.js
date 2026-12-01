@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import Script from "next/script";
 import { disableLinks, emptyPages } from "@/lib/menuLinks";
+import SiteSearch from "./components/SiteSearch";
 
 export const metadata = {
   title: "T.J.S Engineering College – Building The Future O  n A Foundation of Excellence",
@@ -52,10 +53,12 @@ export default async function RootLayout({ children }) {
         <link rel="stylesheet" href="/assets/css/vendor/remixicon.css" />
         <link rel="stylesheet" href="/assets/css/main.css?=30" />
         {/* Consolidated page-specific overrides (was an inline <style> block in the original file) */}
-        <link rel="stylesheet" href="/assets/css/tjs-custom-styles.css?=251" />
+        <link rel="stylesheet" href="/assets/css/tjs-custom-styles.css?=252" />
       </head>
       <body className="rs-smoother-yes">
         <div dangerouslySetInnerHTML={{ __html: headerHtml }} />
+        {/* Makes the header search boxes show results while typing (app/components/SiteSearch.js) */}
+        <SiteSearch />
 
         <main>{children}</main>
 
